@@ -1,5 +1,6 @@
 <div class="schema-detail-content {% if inline_mode %}schema-detail-inline{% else %}schema-detail-full{% endif %}" data-schema-detail>
-<!-- TABLE HEADER -->
+
+    <!-- TABLE HEADER -->
 
     <div class="table-detail-header">
 
@@ -19,23 +20,26 @@
 
         </div>
 
-
         <div class="schema-detail-header-actions">
+
             <div class="table-importance importance-{{ metadata.importance|lower }}">
                 {{ metadata.importance }}
             </div>
+
             {% if inline_mode %}
                 <a href="{{ url_for('schema_table', table_name=table_name) }}"
                    class="schema-open-full-page"
                    title="Open full table page"
                    aria-label="Open {{ table_name }} in its full page">↗</a>
             {% endif %}
+
         </div>
 
     </div>
 
 
-{% if not inline_mode %}
+    {% if not inline_mode %}
+
     <!-- TABLE STATS -->
 
     <div class="table-stats">
@@ -69,7 +73,8 @@
 
     </div>
 
-{% endif %}
+    {% endif %}
+
 
     <!-- COLUMNS -->
 
@@ -117,9 +122,7 @@
                 autocomplete="off"
             >
 
-            <span
-                class="column-search-count"
-            >
+            <span class="column-search-count">
                 {{ columns|length }}
             </span>
 
@@ -137,7 +140,7 @@
                         <th>Data Type</th>
                         <th>Size</th>
                         <th>Key</th>
-                        <th>Auto Increment</th>
+                        <th>Attributes</th>
                     </tr>
                 </thead>
 
@@ -145,7 +148,13 @@
 
                     {% for column_name, column in columns.items() %}
 
+                        {% set has_auto_increment = column.auto_increment is defined and column.auto_increment %}
+                        {% set has_default = column.default is defined and column.default is not none %}
+                        {% set has_extra = column.extra is defined and column.extra is not none %}
+
                         <tr class="column-row">
+
+                            <!-- NUMBER -->
 
                             <td class="column-number">
                                 {{ loop.index }}
@@ -246,23 +255,55 @@
                             </td>
 
 
-                            <!-- AUTO INCREMENT -->
+                            <!-- COLUMN ATTRIBUTES -->
 
-                            <td>
+                            <td class="column-attributes-cell">
 
-                                {% if column.auto_increment %}
+                                <div class="column-attributes">
 
-                                    <span class="auto-badge">
-                                        ✓
-                                    </span>
+                                    {% if has_auto_increment %}
 
-                                {% else %}
+                                        <span
+                                            class="column-attribute-badge column-attribute-auto"
+                                            title="Auto Increment"
+                                        >
+                                            AUTO INCREMENT
+                                        </span>
 
-                                    <span class="muted">
-                                        —
-                                    </span>
+                                    {% endif %}
 
-                                {% endif %}
+
+                                    {% if has_default %}
+
+                                        <span
+                                            class="column-attribute-badge column-attribute-default"
+                                            title="Default: {{ column.default }}"
+                                        >
+                                            DEFAULT: {{ column.default }}
+                                        </span>
+
+                                    {% endif %}
+
+
+                                    {% if has_extra %}
+
+                                        <span
+                                            class="column-attribute-badge column-attribute-extra"
+                                            title="Extra: {{ column.extra }}"
+                                        >
+                                            EXTRA: {{ column.extra }}
+                                        </span>
+
+                                    {% endif %}
+
+
+                                    {% if not has_auto_increment and not has_default and not has_extra %}
+
+                                        <span class="muted">—</span>
+
+                                    {% endif %}
+
+                                </div>
 
                             </td>
 
@@ -305,6 +346,8 @@
         </div>
 
     </details>
+
+
     <!-- RELATED TABLES -->
 
     {% if related_relationships %}
@@ -317,7 +360,7 @@
                 <h2>Related Tables</h2>
 
                 <p>
-                    Verified relationships connected to
+                    Relationship mappings connected to
                     <code>{{ table_name }}</code>
                 </p>
             </div>
@@ -371,8 +414,21 @@
                                 | title }}
                         </div>
 
+
+                        {% if relationship.verification is defined and relationship.verification %}
+
+                            <span class="relationship-verification verification-{{ relationship.verification|lower|replace('_', '-') }}">
+                                {{ relationship.verification
+                                    | replace("_", " ")
+                                    | title }}
+                            </span>
+
+                        {% endif %}
+
                     </div>
 
+
+                    <!-- RELATIONSHIP PATH -->
 
                     <div class="relationship-path">
 
@@ -389,7 +445,7 @@
                         </div>
 
 
-                        <div class="relationship-connector">
+                        <div class="relationship-connector {{ direction }}">
 
                             <span class="relationship-line"></span>
 
@@ -418,9 +474,33 @@
                     </div>
 
 
+                    <!-- DESCRIPTION -->
+
                     <p class="relationship-description">
                         {{ relationship.description }}
                     </p>
+
+
+                    <!-- EVIDENCE -->
+
+                    {% if relationship.evidence is defined and relationship.evidence %}
+
+                        <details class="relationship-evidence">
+
+                            <summary>
+                                View relationship evidence
+                            </summary>
+
+                            <p>
+                                {{ relationship.evidence }}
+                            </p>
+
+                        </details>
+
+                    {% endif %}
+
+
+                    <!-- FOOTER -->
 
                     <div class="relationship-footer">
 
@@ -446,4 +526,4 @@
 
     {% endif %}
 
-    </div>
+</div>

@@ -111,20 +111,93 @@
         }
     }
 
+
     document.addEventListener("DOMContentLoaded", function () {
-        document.querySelectorAll("[data-schema-detail]").forEach(initializeSchemaDetail);
+
+        document.querySelectorAll("[data-schema-detail]")
+            .forEach(initializeSchemaDetail);
+
+        // =========================================
+        // ALPHABET NAVIGATION
+        // Scroll only the left table browser
+        // =========================================
+
+        const browserList = document.getElementById("schemaBrowserList");
+        const letterNav = document.querySelector(".schema-browser-letter-nav");
+
+        if (browserList && letterNav) {
+
+            letterNav.addEventListener("click", function (event) {
+
+                const link = event.target.closest("a[href^='#schema-letter-']");
+
+                if (!link || !letterNav.contains(link)) return;
+
+                // Prevent the browser from scrolling the entire page
+                event.preventDefault();
+
+                const targetId = link.getAttribute("href").slice(1);
+                const targetSection = document.getElementById(targetId);
+
+                if (!targetSection || !browserList.contains(targetSection)) return;
+
+                // Calculate the target position inside the scrollable list
+                const listRect = browserList.getBoundingClientRect();
+                const targetRect = targetSection.getBoundingClientRect();
+
+                const targetTop =
+                    browserList.scrollTop +
+                    targetRect.top -
+                    listRect.top -
+                    browserList.clientTop;
+
+                // Scroll only the alphabetical list
+                browserList.scrollTo({
+                    top: targetTop,
+                    behavior: "smooth"
+                });
+
+            });
+        }
+
+
+        // =========================================
+        // TABLE DETAIL PANE
+        // =========================================
 
         const detailPane = document.getElementById("schemaDetailPane");
+
         if (!detailPane) return;
 
         document.addEventListener("click", function (event) {
-            const link = event.target.closest("a[data-schema-table], a[data-schema-inline-link]");
-            if (!link || !detailPane.contains(link) && !link.hasAttribute("data-schema-table")) return;
-            if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+            const link = event.target.closest(
+                "a[data-schema-table], a[data-schema-inline-link]"
+            );
+
+            if (
+                !link ||
+                !detailPane.contains(link) &&
+                !link.hasAttribute("data-schema-table")
+            ) return;
+
+            if (
+                event.defaultPrevented ||
+                event.button !== 0 ||
+                event.metaKey ||
+                event.ctrlKey ||
+                event.shiftKey ||
+                event.altKey
+            ) return;
+
             if (link.target === "_blank") return;
 
             event.preventDefault();
+
             loadInlineTable(link, detailPane);
+
         });
+
     });
+
 })();

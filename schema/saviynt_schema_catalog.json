@@ -1,9 +1,9 @@
 {
   "title": "Saviynt EIC — Per-Table Reference",
-  "total_tables": 247,
+  "total_tables": 309,
   "groups": {
     "Identity & Organization": {
-      "table_count": 17,
+      "table_count": 22,
       "tables": {
         "customer": {
           "importance": "Critical",
@@ -72,11 +72,31 @@
         "users": {
           "importance": "Critical",
           "description": "Stores the master identity records that Saviynt governs, including people such as employees, contractors, and vendors. Use this table as the starting point when you need identity-level information about a person managed in Saviynt."
+        },
+        "customer_attributevalues": {
+          "importance": "Medium",
+          "description": "Stores values assigned to customer attributes. Each record associates a customer and customer-attribute definition with an attribute value, optional attribute group details, and update information."
+        },
+        "customer_historychangelog": {
+          "importance": "Low",
+          "description": "Stores field-level change history for customer records. Each entry captures the affected customer, field name, previous and new values, operation, and creation date."
+        },
+        "identitymatchandmergedetails": {
+          "importance": "Medium",
+          "description": "Stores identity matching and merge activity between user records. Each record identifies the primary and duplicate users and captures matched attributes, match details and percentage, merge actor, source, status, and timestamps."
+        },
+        "usergroups_history": {
+          "importance": "Low",
+          "description": "Stores historical change and approval information for Saviynt user groups. The records capture the group identifier and name, changed field, previous and new values, requester and approver details, and status."
+        },
+        "usershistory": {
+          "importance": "Low",
+          "description": "Stores historical user records and rule-action history. The table preserves the user reference, update date and actor, change log, rule execution details, and successful, failed, or pending rule actions."
         }
       }
     },
     "Accounts": {
-      "table_count": 7,
+      "table_count": 8,
       "tables": {
         "account_attributes": {
           "importance": "Medium",
@@ -105,11 +125,15 @@
         "user_accounts": {
           "importance": "Critical",
           "description": "Maps Saviynt users to the accounts associated with them. Each record links a user identity to one of that user's accounts, making this the bridge between the identity record in users and the account record in accounts."
+        },
+        "aws_credreport": {
+          "importance": "Medium",
+          "description": "Stores AWS credential-report information for accounts, including password status and usage, multi-factor authentication status, access-key activity and rotation dates, certificate status, and AWS account context."
         }
       }
     },
     "Entitlements": {
-      "table_count": 22,
+      "table_count": 24,
       "tables": {
         "account_entitlements1": {
           "importance": "Critical",
@@ -198,11 +222,19 @@
         "useraccesstrace": {
           "importance": "High",
           "description": "Stores the historical trace of access-grant events, including the source through which access was obtained, such as direct assignment, role-driven access, or rule-driven access. It provides an audit trail linking the granted access to its origin and related provisioning-task information."
+        },
+        "account_entitlement_history": {
+          "importance": "Medium",
+          "description": "Stores versioned history for account-to-entitlement assignments. Each record captures the account, entitlement value, version, and update information associated with a historical access grant."
+        },
+        "entitlement_values_history": {
+          "importance": "Medium",
+          "description": "Stores version and change history for entitlement values. The records capture the entitlement value, changed field, previous and new values, operation, approval details, and requester information."
         }
       }
     },
     "Roles": {
-      "table_count": 12,
+      "table_count": 19,
       "tables": {
         "childroles": {
           "importance": "Medium",
@@ -251,11 +283,39 @@
         "user_savroles": {
           "importance": "Medium",
           "description": "Maps users to Saviynt SAV roles, which are internal platform roles used to control access to Saviynt features and administrative capabilities. These are different from business or enterprise roles that represent access bundles for target applications."
+        },
+        "role_entitlements_history": {
+          "importance": "Low",
+          "description": "Stores historical role-to-entitlement membership records. Each row preserves the role, entitlement value, role-history version, comments, and update information for a past role composition."
+        },
+        "roles_history": {
+          "importance": "Medium",
+          "description": "Stores historical snapshots of Saviynt role definitions. The records preserve role attributes, ownership and review details, endpoint and entitlement context, hierarchy information, risk and status fields, and version information."
+        },
+        "roles_historychangelog": {
+          "importance": "Low",
+          "description": "Stores field-level change history associated with role history records. Each entry captures the role and role-history references, changed field, previous and new values, operation, comments, and update information."
+        },
+        "savrole_feature": {
+          "importance": "Low",
+          "description": "Maps internal Saviynt roles to platform features. Each record associates a Saviynt role with a feature identifier used to control access to platform functionality."
+        },
+        "savrole_features_mapping": {
+          "importance": "Low",
+          "description": "Stores name-based mappings between internal Saviynt roles and platform features. The records associate a Saviynt role name with a feature-name matching pattern."
+        },
+        "savrole_permission": {
+          "importance": "Medium",
+          "description": "Stores permission assignments for internal Saviynt roles. Each record associates a Saviynt role with an access key and access type, together with update information."
+        },
+        "savroles": {
+          "importance": "High",
+          "description": "Stores internal Saviynt role definitions used to control access to platform features and administrative capabilities. The records include role names, descriptions, homepage and status settings, and custom role attributes."
         }
       }
     },
     "Endpoints & Target Systems": {
-      "table_count": 10,
+      "table_count": 12,
       "tables": {
         "aob_template_metadata": {
           "importance": "Medium",
@@ -296,11 +356,19 @@
         "securitysystems": {
           "importance": "Critical",
           "description": "Stores the top-level Saviynt security system or application definition used to govern a connected application. The security system provides the application-level configuration context, while one or more endpoints can sit underneath it."
+        },
+        "applicationowners": {
+          "importance": "High",
+          "description": "Stores owner assignments for applications or endpoints. Each record associates an endpoint with a user or user group and preserves the owner ranking and update information used for application ownership."
+        },
+        "applicense": {
+          "importance": "Medium",
+          "description": "Stores application license information associated with Saviynt security systems. The records capture license codes, types, names, costs, and the total licensed quantity."
         }
       }
     },
     "Access Request & Provisioning (ARS)": {
-      "table_count": 21,
+      "table_count": 30,
       "tables": {
         "access_approvers": {
           "importance": "High",
@@ -385,11 +453,47 @@
         "wsfallback": {
           "importance": "Low",
           "description": "Stores failed web-service provisioning calls that require retry or fallback handling. It provides a queue of provisioning operations that did not complete successfully on their original attempt."
+        },
+        "access_approvers_arch": {
+          "importance": "Low",
+          "description": "Stores archived approval-step records for access requests. Each row preserves the approver, approval status, due date, comments, and references to the original approval and request line."
+        },
+        "ars_requests_arch": {
+          "importance": "Low",
+          "description": "Stores archived access-request header records. It preserves request details such as requester, request type, status, workflow context, dates, and the original request identifier after archival."
+        },
+        "arstasks_arch": {
+          "importance": "Low",
+          "description": "Stores archived provisioning-task records created by access requests and lifecycle processes. The table preserves task status, target account and entitlement references, request context, and links to the original task and request records."
+        },
+        "emailhistory_archive": {
+          "importance": "Low",
+          "description": "Stores archived email-notification history. Each record preserves recipient and sender information, subject, template, delivery status, request and approval context, and related message identifiers."
+        },
+        "jbpm4_execution": {
+          "importance": "Medium",
+          "description": "Stores jBPM 4 process-execution records. The table captures process definition, activity, execution state, priority, and parent, instance, or subprocess relationships used by the workflow engine."
+        },
+        "jbpm4_task": {
+          "importance": "Medium",
+          "description": "Stores jBPM 4 workflow-task records. Each row captures task name, description, state, assignee, priority, creation and due dates, and the execution or process context associated with the task."
+        },
+        "request_access_arch": {
+          "importance": "Low",
+          "description": "Stores archived access-request line items. Each record preserves the requested access, user, request type, status, dates, parent-request context, and identifiers linking the archived item to its original record."
+        },
+        "request_access_attrs_arch": {
+          "importance": "Low",
+          "description": "Stores archived dynamic attributes associated with access-request line items. The records preserve attribute names, values, groups, labels, ordering, descriptions, and references to the original request attributes."
+        },
+        "tasks": {
+          "importance": "Medium",
+          "description": "Stores task records assigned to users for platform processes. Each record captures the assignee and assigner, due date, task type and status, request reference, and primary or secondary object context."
         }
       }
     },
     "Certification / Access Review": {
-      "table_count": 52,
+      "table_count": 54,
       "tables": {
         "att_acc_entitlements1_status": {
           "importance": "Low",
@@ -527,7 +631,7 @@
           "importance": "Critical",
           "description": "Stores an individual certification instance created as part of a certification campaign. It represents the concrete access-review instance through which the scoped users, accounts, roles, or entitlements are reviewed."
         },
-        "certification_account_entitilements_privilege": {
+        "certification_account_entitlements_privilege": {
           "importance": "Low",
           "description": "Stores a point-in-time copy of privilege sub-attributes on an account-entitlement grant, for use in certification. The record represents the version of that relationship or object that was included in the access review."
         },
@@ -598,11 +702,19 @@
         "certification_user_status": {
           "importance": "High",
           "description": "Stores the reviewer decision for a user-level certification item, including the approve-or-revoke outcome represented by the certification process. It is the status record for that reviewed item."
+        },
+        "campaign_template_history": {
+          "importance": "Low",
+          "description": "Stores change-history records for campaign templates. Each row identifies the template field that changed, its previous and new values, the operation, and the user and date associated with the update."
+        },
+        "target_log_review_status": {
+          "importance": "Medium",
+          "description": "Stores review status and reviewer information for target-log records associated with an access request. The table captures the archive path, review comment, completion details, status, and risk score."
         }
       }
     },
     "SoD, Risk & Controls": {
-      "table_count": 35,
+      "table_count": 42,
       "tables": {
         "accessrulesexception": {
           "importance": "Medium",
@@ -696,7 +808,7 @@
           "importance": "Medium",
           "description": "Stores exceptions associated with SAP HANA rules for users or entitlements. Each record represents a case that has been granted exception treatment relative to the corresponding HANA rule."
         },
-        "jmrules": {
+        "jrmrules": {
           "importance": "Medium",
           "description": "Stores Job Role Matrix (JRM) rule definitions used in role-mining or recommendation processing. The rules relate job or identity attributes to access patterns considered by Saviynt's role-analysis processes."
         },
@@ -743,11 +855,39 @@
         "sodrisks": {
           "importance": "Critical",
           "description": "Stores detected Separation of Duties (SoD) violations produced from the configured risk model. Each record represents an account identified as holding the conflicting access required to trigger a defined SoD risk."
+        },
+        "analyticsconfig_history": {
+          "importance": "Low",
+          "description": "Stores change-history records for the legacy analytics configuration table. Each record identifies the changed field, previous and new values, operation, update date, and user responsible for the change."
+        },
+        "analyticsconfiges_history": {
+          "importance": "Low",
+          "description": "Stores change-history records for the analytics configuration ES table. Each record preserves the changed field, previous and new values, operation, update date, and user responsible for the change."
+        },
+        "bp_attributeshistory": {
+          "importance": "Low",
+          "description": "Stores change-history records for business-process attributes. Each record captures the attribute, previous and new values, operation, update date, and associated business process."
+        },
+        "correlationrulesattribute": {
+          "importance": "Medium",
+          "description": "Stores primary and secondary attribute/value combinations used by correlation rules. These records define the attribute pairs that Saviynt can compare when evaluating identity or account correlation."
+        },
+        "function_history_details": {
+          "importance": "Low",
+          "description": "Stores history and approval details for Saviynt function records. The data captures the function and ruleset context, business process and justification, changed values, operation, requester, approver, and status."
+        },
+        "hanarulehistory": {
+          "importance": "Low",
+          "description": "Stores change and approval history for SAP HANA rules. The records preserve the associated rule, previous and new values, descriptions and owners, request justification, approval comments, and update details."
+        },
+        "risk_history_details": {
+          "importance": "Low",
+          "description": "Stores change and approval history for risk records. Each entry captures the risk and ruleset context, changed values, operation, requester and approver details, and resulting status."
         }
       }
     },
     "SAP-Specific": {
-      "table_count": 6,
+      "table_count": 7,
       "tables": {
         "cdhdr": {
           "importance": "Medium",
@@ -772,11 +912,15 @@
         "logheader": {
           "importance": "Medium",
           "description": "Internal Saviynt table whose exact business purpose is not explicitly defined in the Saviynt documentation reviewed for this catalog. To avoid guessing, no functional meaning is assigned here beyond identifying it as part of the Saviynt database schema."
+        },
+        "hana_audit_log": {
+          "importance": "Medium",
+          "description": "Stores SAP HANA audit-log entries imported into the schema. Each record captures event timing and action, database host and service details, user and client context, audited object information, and statement text."
         }
       }
     },
     "Role Mining & AI Recommendations": {
-      "table_count": 18,
+      "table_count": 20,
       "tables": {
         "aetrustconsolidated": {
           "importance": "Low",
@@ -849,11 +993,19 @@
         "sodrecommendation": {
           "importance": "Low",
           "description": "Stores remediation recommendations produced by Saviynt's SoD analysis. The records represent suggested actions or access changes associated with resolving or reducing detected Separation of Duties issues."
+        },
+        "aesignal": {
+          "importance": "Low",
+          "description": "Stores signal records associated with an object and signal type. Each row captures the signal score together with the job and date context recorded for that signal."
+        },
+        "ruasignal": {
+          "importance": "Low",
+          "description": "Stores signal records associated with an object and signal type. Each row captures a signal score together with the job and date context recorded for that signal."
         }
       }
     },
     "Analytics, Dashboards & Control Center": {
-      "table_count": 11,
+      "table_count": 15,
       "tables": {
         "control_center_analytics_run_details": {
           "importance": "Low",
@@ -898,11 +1050,27 @@
         "dashboards": {
           "importance": "Medium",
           "description": "Stores dashboard definitions and their display configuration. A dashboard record can contain information such as chart configuration, the data query, and the data points used to render dashboard content."
+        },
+        "analytics_analyticshistory": {
+          "importance": "Medium",
+          "description": "Stores analytics execution-history information associated with an analytics configuration. The records include endpoint context, conflict counts, job information, and update dates for analytics results."
+        },
+        "analyticses_analyticshistory": {
+          "importance": "Low",
+          "description": "Stores execution-history details associated with an analytics configuration ES record. The data includes run timing, execution context, comments, and the associated analytics-history identifier."
+        },
+        "control_center_analytics_run_history": {
+          "importance": "Medium",
+          "description": "Stores historical run measurements for Control Center analytics. The records retain endpoint context, average, high and low values, run counts, active status, and update dates used to track KPI trends."
+        },
+        "kpi": {
+          "importance": "Medium",
+          "description": "Stores KPI definitions used by the platform. Each record identifies the KPI name, its display rank, and the source location associated with the KPI."
         }
       }
     },
     "System, Config & Infra": {
-      "table_count": 36,
+      "table_count": 56,
       "tables": {
         "childquestion": {
           "importance": "Low",
@@ -1047,6 +1215,86 @@
         "vendorattribute": {
           "importance": "Low",
           "description": "Stores additional attributes associated with vendor or customer records. It extends the main vendor/customer data with metadata that is not represented by the standard columns of the primary record."
+        },
+        "archive": {
+          "importance": "Medium",
+          "description": "Stores metadata for archival runs, including the object type, archival date range, start and end times, run status, failure count, and associated job identifier."
+        },
+        "ecmimportjob_arch": {
+          "importance": "Low",
+          "description": "Stores archived import-job execution records. The table preserves job timing, job and system names, external-connection details, Saviynt response data, and the associated archive run."
+        },
+        "ecmimportjob_temp": {
+          "importance": "Low",
+          "description": "Stores temporary import-job execution information while job processing is in progress or being staged. The records include job timing, connection and response data, trigger details, system information, and update-user context."
+        },
+        "externalconnattvalue": {
+          "importance": "Low",
+          "description": "Stores attribute-key information associated with an external connection type. It provides the attribute-level reference data used by external-connection configuration."
+        },
+        "externalconnection": {
+          "importance": "High",
+          "description": "Stores external connection definitions used by Saviynt integrations. The records include connection names and descriptions, connector settings, connection type, credential and vault configuration, SSL certificate references, and status information."
+        },
+        "externalconnection_history": {
+          "importance": "Low",
+          "description": "Stores approval and change-history records for external connections. Each record captures the connection, changed field, operation, approval and request details, and resulting status."
+        },
+        "externalconnectiontype": {
+          "importance": "Medium",
+          "description": "Stores definitions for external connection and connector types. The table contains connector-version information, default configuration, dynamic and mandatory fields, supported actions, and other connection-type settings."
+        },
+        "importlog_arch": {
+          "importance": "Low",
+          "description": "Stores archived import-log records. The table preserves the import-log identifier, source file name, job identifier, archived data payload, and associated archive record."
+        },
+        "qrtz_cron_triggers": {
+          "importance": "Low",
+          "description": "Stores Quartz scheduler cron-trigger definitions. Each record contains the trigger name and group, cron expression, time-zone identifier, and scheduler name."
+        },
+        "qrtz_fired_triggers": {
+          "importance": "Low",
+          "description": "Stores Quartz scheduler records for triggers that have fired. The table captures trigger and job identifiers, scheduler instance, firing time, priority, state, and recovery information."
+        },
+        "qrtz_job_details": {
+          "importance": "Low",
+          "description": "Stores Quartz scheduler job definitions. Each record identifies the job and group, implementation class, description, durability and recovery settings, scheduler name, and serialized job data."
+        },
+        "qrtz_simple_triggers": {
+          "importance": "Low",
+          "description": "Stores Quartz scheduler simple-trigger configuration. The records identify the trigger and group and preserve repeat count, repeat interval, number of times triggered, and scheduler name."
+        },
+        "qrtz_triggers": {
+          "importance": "Low",
+          "description": "Stores Quartz scheduler trigger definitions and their associated jobs. The table captures trigger and job identifiers, scheduling times, trigger state and type, priority, calendar, and scheduler context."
+        },
+        "requestmap": {
+          "importance": "Medium",
+          "description": "Stores request-routing and authorization mapping configuration. Each record associates an authentication type with a URL, HTTP method, landing-page or menu settings, and related configuration attributes."
+        },
+        "requestmap_feature": {
+          "importance": "Low",
+          "description": "Maps request authentication types to Saviynt feature names. These records associate a request-map authorization type with the feature used to control access to the corresponding platform functionality."
+        },
+        "sav_sslcert": {
+          "importance": "Medium",
+          "description": "Stores SSL certificate metadata used by Saviynt connections. The records include certificate alias, issuer and subject names, status, and validity start and end dates."
+        },
+        "userlogin_access": {
+          "importance": "Medium",
+          "description": "Stores access and activity details associated with a user login. Each record captures access time, URL, action type, IP address, login reference, affected object and attribute, and old or new values where available."
+        },
+        "userrulerundata_archive": {
+          "importance": "Low",
+          "description": "Stores archived user-rule execution data. The records preserve job and user references, old and new data, rule actions and outcomes, processing status, execution trail, and the original rule-run identifier."
+        },
+        "workflowhistory": {
+          "importance": "Medium",
+          "description": "Stores historical workflow definitions and versions. Each record preserves workflow metadata, owner and status information, source details, and the JSON or XML representation of the workflow."
+        },
+        "workflowupdatehistory": {
+          "importance": "Low",
+          "description": "Stores update-history records for workflows. Each entry captures the workflow-history reference, change log, update date, and user who made the update."
         }
       }
     }

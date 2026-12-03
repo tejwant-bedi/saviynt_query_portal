@@ -5306,7 +5306,7 @@
         "size": 20
       }
     },
-    "certification_account_entitilements_privilege": {
+    "certification_account_entitlements_privilege": {
       "CERT_ACC_ENT_PRIVILEGEKEY": {
         "type": "bigint",
         "size": 20,
@@ -12561,7 +12561,7 @@
         "size": 20
       }
     },
-    "jmrules": {
+    "jrmrules": {
       "JRMRULESKEY": {
         "type": "bigint",
         "size": 20,
@@ -16994,6 +16994,3238 @@
       },
       "UPDATEDATE": {
         "type": "datetime"
+      }
+    },
+    "access_approvers_arch": {
+      "ACCESS_APPROVERSKEY": {
+        "type": "bigint",
+        "key": "PRI",
+        "auto_increment": true
+      },
+      "APPROVEBY": {
+        "type": "bigint"
+      },
+      "APPROVEDATE": {
+        "type": "datetime"
+      },
+      "APPROVERKEY": {
+        "type": "bigint"
+      },
+      "APPROVERTYPE": {
+        "type": "bigint"
+      },
+      "COMMENTS": {
+        "type": "longtext"
+      },
+      "DUEDATE": {
+        "type": "datetime"
+      },
+      "JBPM_ACTIVITY_NAME": {
+        "type": "varchar",
+        "size": 255
+      },
+      "JBPMEXECUTIONID": {
+        "type": "varchar",
+        "size": 255
+      },
+      "JBPMEXECUTIONIDNEW": {
+        "type": "varchar",
+        "size": 255
+      },
+      "REQUESTEXCEPTIONKEYS": {
+        "type": "varchar",
+        "size": 255
+      },
+      "REQUEST_ACCESS_KEY": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "SERAILTYPE": {
+        "type": "bigint"
+      },
+      "STATUS": {
+        "type": "bigint"
+      },
+      "SUBMITDATE": {
+        "type": "datetime"
+      },
+      "UNIQUID": {
+        "type": "varchar",
+        "size": 255
+      },
+      "ISFROMINVITE": {
+        "type": "bit",
+        "size": 1
+      },
+      "MCREQUIREDFORRISK": {
+        "type": "varchar",
+        "size": 255
+      },
+      "ORIG_ACCESS_APPROVERSKEY": {
+        "type": "bigint",
+        "key": "UNI"
+      },
+      "ORIG_REQUEST_ACCESS_KEY": {
+        "type": "bigint",
+        "key": "MUL"
+      }
+    },
+    "account_entitlement_history": {
+      "ACCOUNTKEY": {
+        "type": "bigint",
+        "key": "PRI"
+      },
+      "ENTITLEMENT_VALUEKEY": {
+        "type": "bigint",
+        "key": "PRI"
+      },
+      "VERSIONKEY": {
+        "type": "bigint",
+        "key": "PRI"
+      },
+      "UPDATEDATE": {
+        "type": "datetime"
+      },
+      "UPDATEUSER": {
+        "type": "varchar",
+        "size": 255
+      }
+    },
+    "aesignal": {
+      "OBJECTKEY": {
+        "type": "bigint",
+        "key": "PRI"
+      },
+      "SIGNALTYPE": {
+        "type": "int",
+        "key": "PRI"
+      },
+      "SIGNALSCORE": {
+        "type": "float"
+      },
+      "JOBID": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "DATE": {
+        "type": "datetime",
+        "key": "MUL"
+      }
+    },
+    "analytics_analyticshistory": {
+      "ANALYTICSCONFIG": {
+        "type": "bigint",
+        "key": "PRI"
+      },
+      "ANALYTICSHISTORY": {
+        "type": "bigint",
+        "key": "PRI"
+      },
+      "APPLICATION": {
+        "type": "bigint"
+      },
+      "BASE": {
+        "type": "bit",
+        "size": 1
+      },
+      "CONFLICTCOUNT": {
+        "type": "bigint"
+      },
+      "ENDPOINTKEY": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "JOBID": {
+        "type": "bigint"
+      },
+      "OPENCONFLICTCOUNT": {
+        "type": "bigint"
+      },
+      "UPDATEDATE": {
+        "type": "datetime"
+      }
+    },
+    "analyticsconfig_history": {
+      "ANALYTICSCONFIG_HISTORYKEY": {
+        "type": "bigint",
+        "key": "PRI",
+        "auto_increment": true
+      },
+      "ANALYTICSCONFIGKEY": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "FIELDNAME": {
+        "type": "varchar",
+        "size": 255
+      },
+      "NEWVALUE": {
+        "type": "longtext"
+      },
+      "OLDVALUE": {
+        "type": "longtext"
+      },
+      "OPERATION": {
+        "type": "varchar",
+        "size": 255
+      },
+      "UPDATEDATE": {
+        "type": "datetime"
+      },
+      "UPDATEUSER": {
+        "type": "bigint",
+        "key": "MUL"
+      }
+    },
+    "analyticsconfiges_history": {
+      "ANALYTICSCONFIGES_HISTORYKEY": {
+        "type": "bigint",
+        "key": "PRI",
+        "auto_increment": true
+      },
+      "ANALYTICSCONFIGESKEY": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "FIELDNAME": {
+        "type": "varchar",
+        "size": 255
+      },
+      "NEWVALUE": {
+        "type": "longtext"
+      },
+      "OLDVALUE": {
+        "type": "longtext"
+      },
+      "OPERATION": {
+        "type": "varchar",
+        "size": 255
+      },
+      "UPDATEDATE": {
+        "type": "datetime"
+      },
+      "UPDATEUSER": {
+        "type": "bigint",
+        "key": "MUL"
+      }
+    },
+    "analyticses_analyticshistory": {
+      "ANALYTICSCONFIGESKEY": {
+        "type": "bigint",
+        "key": "PRI"
+      },
+      "ANALYTICSHISTORYKEY": {
+        "type": "varchar",
+        "size": 255,
+        "key": "PRI"
+      },
+      "COMMENTS": {
+        "type": "longtext"
+      },
+      "RUNDATE": {
+        "type": "datetime"
+      },
+      "EXECUTEDBY": {
+        "type": "bigint"
+      },
+      "EXECUTIONSTARTDATE": {
+        "type": "datetime"
+      },
+      "JOBTRIGGERED": {
+        "type": "varchar",
+        "size": 255
+      }
+    },
+    "applicationowners": {
+      "APPLICATIONOWNERKEY": {
+        "type": "bigint",
+        "key": "PRI",
+        "auto_increment": true
+      },
+      "ENDPOINTKEY": {
+        "type": "bigint"
+      },
+      "USERGROUPKEY": {
+        "type": "bigint"
+      },
+      "USERKEY": {
+        "type": "bigint"
+      },
+      "RANK": {
+        "type": "int"
+      },
+      "UPDATEDATE": {
+        "type": "datetime"
+      },
+      "UPDATEUSER": {
+        "type": "varchar",
+        "size": 255
+      }
+    },
+    "applicense": {
+      "APPLICENSEKEY": {
+        "type": "bigint",
+        "key": "PRI",
+        "auto_increment": true
+      },
+      "COST": {
+        "type": "float"
+      },
+      "LICENSECODE": {
+        "type": "varchar",
+        "size": 255
+      },
+      "LICENSETYPE": {
+        "type": "varchar",
+        "size": 255
+      },
+      "LICENSENAME": {
+        "type": "varchar",
+        "size": 255
+      },
+      "SECURITYSYSTEMS": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "TOTALLICENSE": {
+        "type": "bigint"
+      }
+    },
+    "archive": {
+      "archive_id": {
+        "type": "bigint",
+        "key": "PRI",
+        "auto_increment": true
+      },
+      "object_type": {
+        "type": "varchar",
+        "size": 50
+      },
+      "archival_date": {
+        "type": "date"
+      },
+      "start_time": {
+        "type": "datetime"
+      },
+      "end_time": {
+        "type": "datetime"
+      },
+      "status": {
+        "type": "int"
+      },
+      "failed_runs": {
+        "type": "int"
+      },
+      "archival_startDate": {
+        "type": "date"
+      },
+      "archival_endDate": {
+        "type": "date"
+      },
+      "job_id": {
+        "type": "bigint"
+      }
+    },
+    "ars_requests_arch": {
+      "REQUESTKEY": {
+        "type": "bigint",
+        "key": "PRI",
+        "auto_increment": true
+      },
+      "ARCHIVEKEY": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "COMMENTS": {
+        "type": "longtext"
+      },
+      "COMPLETEDATE": {
+        "type": "datetime"
+      },
+      "DUEDATE": {
+        "type": "datetime"
+      },
+      "ENDPOINTASCSV": {
+        "type": "varchar",
+        "size": 255
+      },
+      "FILEATTCHED": {
+        "type": "mediumblob"
+      },
+      "FILETYPE": {
+        "type": "varchar",
+        "size": 255
+      },
+      "JBPMPROCESSINSTANCEID": {
+        "type": "varchar",
+        "size": 255
+      },
+      "PROCESSINSTANCEIDNEW": {
+        "type": "varchar",
+        "size": 255
+      },
+      "REQUESTORIGIN": {
+        "type": "varchar",
+        "size": 255
+      },
+      "REQUESTDATE": {
+        "type": "datetime"
+      },
+      "REQUESTOR": {
+        "type": "bigint"
+      },
+      "REQUESTTYPE": {
+        "type": "bigint"
+      },
+      "STATUS": {
+        "type": "bigint"
+      },
+      "WORKFLOWNAME": {
+        "type": "varchar",
+        "size": 255
+      },
+      "SODEVALUATED": {
+        "type": "bigint"
+      },
+      "UUIDKEY": {
+        "type": "varchar",
+        "size": 255
+      },
+      "ORIG_REQUESTKEY": {
+        "type": "bigint"
+      }
+    },
+    "arstasks_arch": {
+      "TASKKEY": {
+        "type": "bigint",
+        "key": "PRI",
+        "auto_increment": true
+      },
+      "ACCOUNTKEY": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "ACCOUNTNAME": {
+        "type": "varchar",
+        "size": 255
+      },
+      "ASSIGNEDFROMROLE": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "COMMENTS": {
+        "type": "longtext"
+      },
+      "ENDDATE": {
+        "type": "datetime"
+      },
+      "ENDPOINT": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "ENTITLEMENT_VALUEKEY": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "OWNERTYPE": {
+        "type": "bigint"
+      },
+      "OWNERKEY": {
+        "type": "bigint"
+      },
+      "PARENTTASK": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "PROVISIONINGCOMMENTS": {
+        "type": "longtext"
+      },
+      "REQUESTACCESSKEY": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "REQUESTKEY": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "REQUESTRULETASKCREATED": {
+        "type": "bit",
+        "size": 1
+      },
+      "REQUESTEDBY": {
+        "type": "bigint"
+      },
+      "SECURITYSYSTEM": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "STARTDATE": {
+        "type": "datetime"
+      },
+      "STATUS": {
+        "type": "bigint"
+      },
+      "TASKDATE": {
+        "type": "datetime"
+      },
+      "TASKTYPE": {
+        "type": "bigint"
+      },
+      "UPADTEUSER": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "UPDATEACCOUNTTASKCREATED": {
+        "type": "bit",
+        "size": 1
+      },
+      "UPDATEDATE": {
+        "type": "datetime"
+      },
+      "USERKEY": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "ASSIGNEDFROMROLES": {
+        "type": "varchar",
+        "size": 255
+      },
+      "ASSIGNEDFROMRULE": {
+        "type": "varchar",
+        "size": 255
+      },
+      "EXTERNALCONNECTION": {
+        "type": "bigint"
+      },
+      "ORGANIZATIONKEY": {
+        "type": "bigint"
+      },
+      "PROVISIONINGTRIES": {
+        "type": "bigint"
+      },
+      "SOURCE": {
+        "type": "varchar",
+        "size": 255
+      },
+      "SOURCEID": {
+        "type": "bigint"
+      },
+      "TICKETID": {
+        "type": "varchar",
+        "size": 255
+      },
+      "ORIG_TASKKEY": {
+        "type": "bigint",
+        "key": "UNI"
+      },
+      "ORIG_REQUESTKEY": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "ORIG_REQUESTACCESSKEY": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "ORIG_PARENTTASK": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "ARCHIVEKEY": {
+        "type": "bigint",
+        "key": "MUL"
+      }
+    },
+    "aws_credreport": {
+      "aws_cred_rept_key": {
+        "type": "bigint",
+        "key": "PRI",
+        "auto_increment": true
+      },
+      "user": {
+        "type": "varchar",
+        "size": 255
+      },
+      "arn": {
+        "type": "varchar",
+        "size": 255
+      },
+      "user_creation_time": {
+        "type": "datetime"
+      },
+      "password_enabled": {
+        "type": "varchar",
+        "size": 45
+      },
+      "password_last_used": {
+        "type": "datetime"
+      },
+      "password_last_changed": {
+        "type": "datetime"
+      },
+      "password_next_rotation": {
+        "type": "datetime"
+      },
+      "mfa_active": {
+        "type": "varchar",
+        "size": 45
+      },
+      "access_key_1_active": {
+        "type": "varchar",
+        "size": 45
+      },
+      "access_key_1_last_rotated": {
+        "type": "datetime"
+      },
+      "access_key_1_last_used_date": {
+        "type": "datetime"
+      },
+      "access_key_1_last_used_region": {
+        "type": "varchar",
+        "size": 255
+      },
+      "access_key_1_last_used_service": {
+        "type": "varchar",
+        "size": 255
+      },
+      "access_key_2_active": {
+        "type": "varchar",
+        "size": 45
+      },
+      "access_key_2_last_rotated": {
+        "type": "datetime"
+      },
+      "access_key_2_last_used_date": {
+        "type": "datetime"
+      },
+      "access_key_2_last_used_region": {
+        "type": "varchar",
+        "size": 255
+      },
+      "access_key_2_last_used_service": {
+        "type": "varchar",
+        "size": 255
+      },
+      "cert_1_active": {
+        "type": "varchar",
+        "size": 45
+      },
+      "cert_1_last_rotated": {
+        "type": "datetime"
+      },
+      "cert_2_active": {
+        "type": "varchar",
+        "size": 45
+      },
+      "cert_2_last_rotated": {
+        "type": "datetime"
+      },
+      "updated_date": {
+        "type": "datetime"
+      },
+      "ACCOUNTKEY": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "AWS_ACCOUNT_ID": {
+        "type": "varchar",
+        "size": 255
+      }
+    },
+    "bp_attributeshistory": {
+      "BP_ATTRIBUTESHISTORYKEY": {
+        "type": "bigint",
+        "key": "PRI",
+        "auto_increment": true
+      },
+      "ATTRIBUTE": {
+        "type": "varchar",
+        "size": 255
+      },
+      "ATTRIBUTE_VALUES": {
+        "type": "varchar",
+        "size": 255
+      },
+      "BPKEY": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "NEWATTRIBUTE_VALUES": {
+        "type": "varchar",
+        "size": 255
+      },
+      "OPERATION": {
+        "type": "varchar",
+        "size": 255
+      },
+      "UPDATEDATE": {
+        "type": "datetime"
+      },
+      "UPDATEUSER": {
+        "type": "bigint",
+        "key": "MUL"
+      }
+    },
+    "campaign_template_history": {
+      "CAMPAIGN_TEMPLATE_HISTORYKEY": {
+        "type": "bigint",
+        "key": "PRI",
+        "auto_increment": true
+      },
+      "CAMPAIGN_TEMPLATEKEY": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "FIELDNAME": {
+        "type": "varchar",
+        "size": 255
+      },
+      "NEWVALUE": {
+        "type": "longtext"
+      },
+      "OLDVALUE": {
+        "type": "longtext"
+      },
+      "OPERATION": {
+        "type": "varchar",
+        "size": 255
+      },
+      "UPDATEDATE": {
+        "type": "datetime"
+      },
+      "UPDATEUSER": {
+        "type": "bigint",
+        "key": "MUL"
+      }
+    },
+    "control_center_analytics_run_history": {
+      "history_id": {
+        "type": "bigint",
+        "key": "PRI",
+        "auto_increment": true
+      },
+      "analytics_config_es_id": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "average": {
+        "type": "float"
+      },
+      "endpoint_id": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "high": {
+        "type": "float"
+      },
+      "is_active": {
+        "type": "bit",
+        "size": 1
+      },
+      "low": {
+        "type": "float"
+      },
+      "no_of_runs": {
+        "type": "int"
+      },
+      "prev_run_count": {
+        "type": "float"
+      },
+      "run_count": {
+        "type": "float"
+      },
+      "run_update_date": {
+        "type": "datetime"
+      },
+      "update_date": {
+        "type": "datetime",
+        "default": "current_timestamp",
+        "extra": "default generated"
+      }
+    },
+    "correlationrulesattribute": {
+      "CORRELATIONRULESATTRIBUTEKEY": {
+        "type": "bigint",
+        "key": "PRI",
+        "auto_increment": true
+      },
+      "PRIMARYATTRIBUTE": {
+        "type": "varchar",
+        "size": 255,
+        "key": "MUL"
+      },
+      "PRIMARYVALUE": {
+        "type": "varchar",
+        "size": 255,
+        "key": "MUL"
+      },
+      "SECONDARYATTRIBUTE": {
+        "type": "varchar",
+        "size": 255,
+        "key": "MUL"
+      },
+      "SECONDARYVALUE": {
+        "type": "varchar",
+        "size": 255,
+        "key": "MUL"
+      },
+      "JOBID": {
+        "type": "bigint"
+      }
+    },
+    "customer_attributevalues": {
+      "CUSTOMER_ATTRIBUTEVALUESKEY": {
+        "type": "bigint",
+        "key": "PRI",
+        "auto_increment": true
+      },
+      "ATTRIBUTENAME": {
+        "type": "varchar",
+        "size": 255,
+        "key": "MUL"
+      },
+      "ATTRIBUTEVALUE": {
+        "type": "varchar",
+        "size": 255,
+        "key": "MUL"
+      },
+      "ATTRIBUTE_GROUP_NAME": {
+        "type": "varchar",
+        "size": 255,
+        "key": "MUL"
+      },
+      "CUSTOMERKEY": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "CUSTOMER_ATTRIBUTEKEY": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "UPDATEDATE": {
+        "type": "datetime"
+      },
+      "UPDATEUSER": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "ATTRIBUTE_GROUP_GUID": {
+        "type": "varchar",
+        "size": 255
+      },
+      "VALUE": {
+        "type": "varchar",
+        "size": 255,
+        "key": "MUL"
+      }
+    },
+    "customer_historychangelog": {
+      "CUSTOMER_HISTORYCHANGELOGKEY": {
+        "type": "bigint",
+        "key": "PRI",
+        "auto_increment": true
+      },
+      "CREATIONDATE": {
+        "type": "datetime"
+      },
+      "CUSTOMERHISTORYKEY": {
+        "type": "bigint"
+      },
+      "CUSTOMERKEY": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "FIELDNAME": {
+        "type": "varchar",
+        "size": 255
+      },
+      "NEWVALUE": {
+        "type": "longtext"
+      },
+      "OLDVALUE": {
+        "type": "longtext"
+      },
+      "OPERATION": {
+        "type": "varchar",
+        "size": 255
+      }
+    },
+    "ecmimportjob_arch": {
+      "ID": {
+        "type": "bigint",
+        "key": "PRI",
+        "auto_increment": true
+      },
+      "ARCHIVEKEY": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "COMENTS": {
+        "type": "longtext"
+      },
+      "EXTERNALCONNECTION": {
+        "type": "mediumtext"
+      },
+      "JOBENDDATE": {
+        "type": "datetime"
+      },
+      "JOBSTARTDATE": {
+        "type": "datetime"
+      },
+      "JOBID": {
+        "type": "bigint"
+      },
+      "JOBNAME": {
+        "type": "varchar",
+        "size": 255
+      },
+      "SAVRESPONSE": {
+        "type": "longtext"
+      },
+      "SYSTEMNAME": {
+        "type": "varchar",
+        "size": 255
+      },
+      "UPDATEUSER": {
+        "type": "varchar",
+        "size": 255
+      }
+    },
+    "ecmimportjob_temp": {
+      "JOBID": {
+        "type": "bigint",
+        "key": "PRI",
+        "auto_increment": true
+      },
+      "COMENTS": {
+        "type": "longtext"
+      },
+      "EXTERNALCONNECTION": {
+        "type": "mediumtext"
+      },
+      "IPADDRESS": {
+        "type": "varchar",
+        "size": 255
+      },
+      "JOBENDDATE": {
+        "type": "datetime"
+      },
+      "JOBSTARTDATE": {
+        "type": "datetime"
+      },
+      "JOBGROUP": {
+        "type": "varchar",
+        "size": 255
+      },
+      "JOBNAME": {
+        "type": "varchar",
+        "size": 255,
+        "key": "MUL"
+      },
+      "SAVRESPONSE": {
+        "type": "longtext"
+      },
+      "SYSTEMNAME": {
+        "type": "varchar",
+        "size": 255
+      },
+      "TRIGGERNAME": {
+        "type": "varchar",
+        "size": 255
+      },
+      "TRIGGERTYPE": {
+        "type": "varchar",
+        "size": 255
+      },
+      "UPDATEUSER": {
+        "type": "varchar",
+        "size": 255
+      }
+    },
+    "emailhistory_archive": {
+      "EMAILHISTORYKEY": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "ACCESS_APPROVERS": {
+        "type": "bigint"
+      },
+      "ACTIVITYNAME": {
+        "type": "varchar",
+        "size": 255
+      },
+      "BCCADDRESS": {
+        "type": "longtext"
+      },
+      "CCADDRESS": {
+        "type": "longtext"
+      },
+      "CREATEDATE": {
+        "type": "varchar",
+        "size": 255
+      },
+      "EMAILFAILURELOGS": {
+        "type": "varchar",
+        "size": 1024
+      },
+      "EMAILTEMPLATE": {
+        "type": "varchar",
+        "size": 255
+      },
+      "ENDPOINTKEY": {
+        "type": "bigint"
+      },
+      "FROMADDRESS": {
+        "type": "longtext"
+      },
+      "JBPMEXECUTIONID": {
+        "type": "longtext"
+      },
+      "MAILSENTDATE": {
+        "type": "datetime"
+      },
+      "OLDEMAILHISTORYKEY": {
+        "type": "bigint"
+      },
+      "PROCESSINSTANCEID": {
+        "type": "varchar",
+        "size": 255
+      },
+      "REQUEST_ACCESS": {
+        "type": "bigint"
+      },
+      "STATUS": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "SUBJECTOFEMAIL": {
+        "type": "longtext"
+      },
+      "TOADDRESS": {
+        "type": "longtext"
+      },
+      "UUID": {
+        "type": "varchar",
+        "size": 255
+      },
+      "RETRYCOUNT": {
+        "type": "tinyint"
+      },
+      "SOURCE": {
+        "type": "tinyint"
+      },
+      "FILEPARAMS": {
+        "type": "varchar",
+        "size": 255
+      }
+    },
+    "entitlement_values_history": {
+      "Id": {
+        "type": "bigint",
+        "key": "PRI",
+        "auto_increment": true
+      },
+      "Version": {
+        "type": "bigint"
+      },
+      "Approvedby": {
+        "type": "varchar",
+        "size": 255
+      },
+      "Approvedon": {
+        "type": "datetime"
+      },
+      "changedField": {
+        "type": "varchar",
+        "size": 255
+      },
+      "createdon": {
+        "type": "datetime"
+      },
+      "entitlement_value": {
+        "type": "varchar",
+        "size": 255
+      },
+      "entitlement_valuekey": {
+        "type": "bigint"
+      },
+      "newvalue": {
+        "type": "longtext"
+      },
+      "oldvalue": {
+        "type": "longtext"
+      },
+      "operation": {
+        "type": "varchar",
+        "size": 255
+      },
+      "requestedby": {
+        "type": "varchar",
+        "size": 255
+      },
+      "status": {
+        "type": "varchar",
+        "size": 255
+      }
+    },
+    "externalconnattvalue": {
+      "EXTERNALCONNATTKEY": {
+        "type": "bigint",
+        "key": "PRI",
+        "auto_increment": true
+      },
+      "ATTRIBUTEKEY": {
+        "type": "varchar",
+        "size": 255
+      },
+      "CONNECTIONTYPE": {
+        "type": "bigint",
+        "key": "MUL"
+      }
+    },
+    "externalconnection": {
+      "EXTERNALCONNECTIONKEY": {
+        "type": "bigint",
+        "key": "PRI",
+        "auto_increment": true
+      },
+      "CONNECTIONDESCRIPTION": {
+        "type": "varchar",
+        "size": 255
+      },
+      "CONNECTIONNAME": {
+        "type": "varchar",
+        "size": 255,
+        "key": "UNI"
+      },
+      "CONNECTORMS": {
+        "type": "bit",
+        "size": 1
+      },
+      "CREATEDBY": {
+        "type": "varchar",
+        "size": 255
+      },
+      "CREATEDON": {
+        "type": "datetime"
+      },
+      "CREDENTIALCHANGECONFIG": {
+        "type": "varchar",
+        "size": 255
+      },
+      "EMAILTEMPLATE": {
+        "type": "varchar",
+        "size": 255,
+        "key": "MUL"
+      },
+      "EXTERNALCONNECTIONTYPE": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "MSCONNECTORVERSION": {
+        "type": "varchar",
+        "size": 255
+      },
+      "NODE_MAC_ID": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "SSLCERTIFICATE": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "STATUS": {
+        "type": "bigint"
+      },
+      "STATUSFORENABLEDISABLE": {
+        "type": "bigint"
+      },
+      "TEMPLATENAME": {
+        "type": "varchar",
+        "size": 255
+      },
+      "UPDATEDBY": {
+        "type": "varchar",
+        "size": 255
+      },
+      "UPDATEDON": {
+        "type": "datetime"
+      },
+      "VAULTCONFIG": {
+        "type": "longtext"
+      },
+      "VAULTCREDENTIALCONNECTION": {
+        "type": "bigint"
+      },
+      "CONNECTORTYPE": {
+        "type": "mediumtext"
+      },
+      "MTLS_CERTIFICATE_ALIAS": {
+        "type": "varchar",
+        "size": 255
+      }
+    },
+    "externalconnection_history": {
+      "EXTERNALCONNECTIONKEY_HISTORY": {
+        "type": "bigint",
+        "key": "PRI",
+        "auto_increment": true
+      },
+      "APPROVEDBY": {
+        "type": "varchar",
+        "size": 255
+      },
+      "APPROVEDON": {
+        "type": "datetime"
+      },
+      "CHANGEDFIELD": {
+        "type": "varchar",
+        "size": 255
+      },
+      "CONNECTIONNAME": {
+        "type": "varchar",
+        "size": 255
+      },
+      "CREATEDON": {
+        "type": "datetime"
+      },
+      "EXTERNALCONNECTION": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "OPERATION": {
+        "type": "varchar",
+        "size": 255
+      },
+      "REQUESTEDBY": {
+        "type": "varchar",
+        "size": 255
+      },
+      "STATUS": {
+        "type": "varchar",
+        "size": 255
+      }
+    },
+    "externalconnectiontype": {
+      "EXTERNALCONNECTIONTYPEKEY": {
+        "type": "bigint",
+        "key": "PRI",
+        "auto_increment": true
+      },
+      "ATTRIBUTEKEY": {
+        "type": "longtext"
+      },
+      "CONNECTIONTYPE": {
+        "type": "varchar",
+        "size": 255
+      },
+      "CONNECTORVERSION": {
+        "type": "int"
+      },
+      "DEFAULTJSON": {
+        "type": "varchar",
+        "size": 255
+      },
+      "DEFAULTSAVROLE": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "DYNAMICFIELDS": {
+        "type": "varchar",
+        "size": 255
+      },
+      "FFIDCONFIG": {
+        "type": "longtext"
+      },
+      "HELPJSON": {
+        "type": "longtext"
+      },
+      "IMAGE_ID": {
+        "type": "varchar",
+        "size": 255
+      },
+      "IMPORTPARAMSMAP": {
+        "type": "longtext"
+      },
+      "IMPORTCONFIG": {
+        "type": "longtext"
+      },
+      "MANDATORYATTRIBUTES": {
+        "type": "varchar",
+        "size": 255
+      },
+      "READONLYTYPE": {
+        "type": "bit",
+        "size": 1
+      },
+      "SUPPORTEDACTIONS": {
+        "type": "varchar",
+        "size": 255
+      }
+    },
+    "function_history_details": {
+      "FUNCTION_HISTORY_DETAILSID": {
+        "type": "bigint",
+        "key": "PRI",
+        "auto_increment": true
+      },
+      "Approvedby": {
+        "type": "varchar",
+        "size": 255
+      },
+      "Approvedon": {
+        "type": "datetime"
+      },
+      "Businessjustification": {
+        "type": "longtext"
+      },
+      "Businessprocess": {
+        "type": "varchar",
+        "size": 255
+      },
+      "Changedtype": {
+        "type": "varchar",
+        "size": 255
+      },
+      "Createdon": {
+        "type": "datetime"
+      },
+      "Customerkey": {
+        "type": "bigint"
+      },
+      "Functionkey": {
+        "type": "bigint"
+      },
+      "Functionname": {
+        "type": "varchar",
+        "size": 255
+      },
+      "Newvalue": {
+        "type": "longtext"
+      },
+      "Oldvalue": {
+        "type": "longtext"
+      },
+      "Operation": {
+        "type": "varchar",
+        "size": 255
+      },
+      "Requestedby": {
+        "type": "varchar",
+        "size": 255
+      },
+      "Ruleset": {
+        "type": "varchar",
+        "size": 255
+      },
+      "Rulesetkey": {
+        "type": "bigint"
+      },
+      "Status": {
+        "type": "varchar",
+        "size": 255
+      }
+    },
+    "hana_audit_log": {
+      "Id": {
+        "type": "bigint unsigned",
+        "key": "PRI",
+        "auto_increment": true
+      },
+      "TIMESTAMP": {
+        "type": "datetime"
+      },
+      "HOST": {
+        "type": "varchar",
+        "size": 512
+      },
+      "PORT": {
+        "type": "varchar",
+        "size": 512
+      },
+      "SERVICE_NAME": {
+        "type": "varchar",
+        "size": 512
+      },
+      "CONNECTION_ID": {
+        "type": "varchar",
+        "size": 512
+      },
+      "CLIENT_HOST": {
+        "type": "varchar",
+        "size": 512
+      },
+      "CLIENT_IP": {
+        "type": "varchar",
+        "size": 512
+      },
+      "CLIENT_PORT": {
+        "type": "varchar",
+        "size": 512
+      },
+      "USER_NAME": {
+        "type": "varchar",
+        "size": 512
+      },
+      "APPLICATION_USER_NAME": {
+        "type": "varchar",
+        "size": 512
+      },
+      "AUDIT_POLICY_NAME": {
+        "type": "varchar",
+        "size": 512
+      },
+      "EVENT_STATUS": {
+        "type": "varchar",
+        "size": 512
+      },
+      "EVENT_LEVEL": {
+        "type": "varchar",
+        "size": 512
+      },
+      "EVENT_ACTION": {
+        "type": "varchar",
+        "size": 512
+      },
+      "SCHEMA_NAME": {
+        "type": "varchar",
+        "size": 512
+      },
+      "OBJECT_NAME": {
+        "type": "varchar",
+        "size": 512
+      },
+      "ROLE_NAME": {
+        "type": "varchar",
+        "size": 512
+      },
+      "GRANTEE": {
+        "type": "varchar",
+        "size": 512
+      },
+      "GRANTABLE": {
+        "type": "varchar",
+        "size": 512
+      },
+      "FILE_NAME": {
+        "type": "varchar",
+        "size": 512
+      },
+      "SECTION": {
+        "type": "varchar",
+        "size": 512
+      },
+      "KEY_VAL": {
+        "type": "varchar",
+        "size": 512
+      },
+      "PREV_VALUE": {
+        "type": "varchar",
+        "size": 512
+      },
+      "VALUE": {
+        "type": "varchar",
+        "size": 512
+      },
+      "STATEMENT_STRING": {
+        "type": "text"
+      },
+      "COMMENT": {
+        "type": "text"
+      }
+    },
+    "hanarulehistory": {
+      "HANARULEHISTORYKEY": {
+        "type": "bigint",
+        "key": "PRI",
+        "auto_increment": true
+      },
+      "APPROVEDBY": {
+        "type": "varchar",
+        "size": 255
+      },
+      "APPROVEDON": {
+        "type": "datetime"
+      },
+      "APPROVERCOMMENTS": {
+        "type": "varchar",
+        "size": 255
+      },
+      "CHANGELOG": {
+        "type": "longblob"
+      },
+      "HANARULEKEY": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "NEWVALUE": {
+        "type": "longtext"
+      },
+      "NEWDESC": {
+        "type": "varchar",
+        "size": 255
+      },
+      "NEWOWNERS": {
+        "type": "longtext"
+      },
+      "OLDVALUE": {
+        "type": "longtext"
+      },
+      "OLDDESC": {
+        "type": "varchar",
+        "size": 255
+      },
+      "OLDOWNERS": {
+        "type": "longtext"
+      },
+      "REQJUSTIFICATION": {
+        "type": "varchar",
+        "size": 255
+      },
+      "REQUESTEDBY": {
+        "type": "varchar",
+        "size": 255
+      },
+      "REQUESTEDON": {
+        "type": "datetime"
+      },
+      "REQUESTID": {
+        "type": "varchar",
+        "size": 255
+      },
+      "REQUESTSTATUS": {
+        "type": "bigint"
+      },
+      "UPDATEDATE": {
+        "type": "datetime"
+      },
+      "UPDATEDBY": {
+        "type": "varchar",
+        "size": 255
+      }
+    },
+    "identitymatchandmergedetails": {
+      "MATCHKEY": {
+        "type": "bigint",
+        "key": "PRI",
+        "auto_increment": true
+      },
+      "ATTRIBUTESMATCHED": {
+        "type": "text"
+      },
+      "COMMENTS": {
+        "type": "text"
+      },
+      "CREATEDON": {
+        "type": "datetime",
+        "default": "current_timestamp",
+        "extra": "default generated"
+      },
+      "DUPLICATEUSERKEY": {
+        "type": "bigint"
+      },
+      "JOBID": {
+        "type": "bigint"
+      },
+      "LASTMODIFIEDON": {
+        "type": "datetime",
+        "default": "current_timestamp",
+        "extra": "default generated"
+      },
+      "MATCHDETAILS": {
+        "type": "text"
+      },
+      "MATCHPERCENT": {
+        "type": "bigint"
+      },
+      "MERGEDBY": {
+        "type": "bigint"
+      },
+      "MERGEDON": {
+        "type": "datetime"
+      },
+      "PRIMARYUSERKEY": {
+        "type": "bigint"
+      },
+      "SOURCE": {
+        "type": "varchar",
+        "size": 255
+      },
+      "STATUS": {
+        "type": "bigint"
+      }
+    },
+    "importlog_arch": {
+      "IMPORTLOGID": {
+        "type": "bigint",
+        "key": "PRI",
+        "auto_increment": true
+      },
+      "app_data_archive_id": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "FILENAME": {
+        "type": "varchar",
+        "size": 255
+      },
+      "JOBID": {
+        "type": "bigint"
+      },
+      "LOGDATAASXML": {
+        "type": "longtext"
+      }
+    },
+    "jbpm4_execution": {
+      "dbid_": {
+        "type": "bigint",
+        "key": "PRI"
+      },
+      "class_": {
+        "type": "varchar",
+        "size": 255
+      },
+      "dbversion_": {
+        "type": "int"
+      },
+      "activityname_": {
+        "type": "varchar",
+        "size": 255
+      },
+      "procdefid_": {
+        "type": "varchar",
+        "size": 255
+      },
+      "hasvars_": {
+        "type": "bit",
+        "size": 1
+      },
+      "name_": {
+        "type": "varchar",
+        "size": 255
+      },
+      "key_": {
+        "type": "varchar",
+        "size": 255
+      },
+      "id_": {
+        "type": "varchar",
+        "size": 255,
+        "key": "UNI"
+      },
+      "state_": {
+        "type": "varchar",
+        "size": 255
+      },
+      "susphiststate_": {
+        "type": "varchar",
+        "size": 255
+      },
+      "priority_": {
+        "type": "int"
+      },
+      "hisactinst_": {
+        "type": "bigint"
+      },
+      "parent_": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "instance_": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "superexec_": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "subprocinst_": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "parent_idx_": {
+        "type": "int"
+      }
+    },
+    "jbpm4_task": {
+      "dbid_": {
+        "type": "bigint",
+        "key": "PRI"
+      },
+      "class_": {
+        "type": "char",
+        "size": 1
+      },
+      "dbversion_": {
+        "type": "int"
+      },
+      "name_": {
+        "type": "varchar",
+        "size": 255
+      },
+      "descr_": {
+        "type": "longtext"
+      },
+      "state_": {
+        "type": "varchar",
+        "size": 255
+      },
+      "susphiststate_": {
+        "type": "varchar",
+        "size": 255
+      },
+      "assignee_": {
+        "type": "varchar",
+        "size": 255
+      },
+      "form_": {
+        "type": "varchar",
+        "size": 255
+      },
+      "priority_": {
+        "type": "int"
+      },
+      "create_": {
+        "type": "datetime"
+      },
+      "duedate_": {
+        "type": "datetime"
+      },
+      "progress_": {
+        "type": "int"
+      },
+      "signalling_": {
+        "type": "bit",
+        "size": 1
+      },
+      "execution_id_": {
+        "type": "varchar",
+        "size": 255
+      },
+      "activity_name_": {
+        "type": "varchar",
+        "size": 255
+      },
+      "hasvars_": {
+        "type": "bit",
+        "size": 1
+      },
+      "supertask_": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "execution_": {
+        "type": "bigint"
+      },
+      "procinst_": {
+        "type": "bigint"
+      },
+      "swimlane_": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "taskdefname_": {
+        "type": "varchar",
+        "size": 255
+      }
+    },
+    "kpi": {
+      "ID": {
+        "type": "bigint",
+        "key": "PRI",
+        "auto_increment": true
+      },
+      "NAME": {
+        "type": "varchar",
+        "size": 255
+      },
+      "KPIRANK": {
+        "type": "bigint"
+      },
+      "SOURCELOCATION": {
+        "type": "varchar",
+        "size": 255
+      }
+    },
+    "qrtz_cron_triggers": {
+      "TRIGGER_NAME": {
+        "type": "varchar",
+        "size": 80,
+        "key": "PRI"
+      },
+      "TRIGGER_GROUP": {
+        "type": "varchar",
+        "size": 80,
+        "key": "PRI"
+      },
+      "CRON_EXPRESSION": {
+        "type": "varchar",
+        "size": 80
+      },
+      "TIME_ZONE_ID": {
+        "type": "varchar",
+        "size": 80
+      },
+      "sched_name": {
+        "type": "varchar",
+        "size": 120,
+        "key": "PRI",
+        "default": "ECM_SAVIYNT_scheduler"
+      }
+    },
+    "qrtz_fired_triggers": {
+      "ENTRY_ID": {
+        "type": "varchar",
+        "size": 95,
+        "key": "PRI"
+      },
+      "TRIGGER_NAME": {
+        "type": "varchar",
+        "size": 80
+      },
+      "TRIGGER_GROUP": {
+        "type": "varchar",
+        "size": 80
+      },
+      "INSTANCE_NAME": {
+        "type": "varchar",
+        "size": 80
+      },
+      "FIRED_TIME": {
+        "type": "bigint"
+      },
+      "PRIORITY": {
+        "type": "int"
+      },
+      "STATE": {
+        "type": "varchar",
+        "size": 16
+      },
+      "JOB_NAME": {
+        "type": "varchar",
+        "size": 80
+      },
+      "JOB_GROUP": {
+        "type": "varchar",
+        "size": 80
+      },
+      "REQUESTS_RECOVERY": {
+        "type": "varchar",
+        "size": 1
+      },
+      "is_nonconcurrent": {
+        "type": "tinyint",
+        "size": 1
+      },
+      "sched_name": {
+        "type": "varchar",
+        "size": 120,
+        "key": "PRI",
+        "default": "ECM_SAVIYNT_scheduler"
+      },
+      "sched_time": {
+        "type": "bigint"
+      }
+    },
+    "qrtz_job_details": {
+      "JOB_NAME": {
+        "type": "varchar",
+        "size": 80,
+        "key": "PRI"
+      },
+      "JOB_GROUP": {
+        "type": "varchar",
+        "size": 80,
+        "key": "PRI"
+      },
+      "DESCRIPTION": {
+        "type": "varchar",
+        "size": 120
+      },
+      "JOB_CLASS_NAME": {
+        "type": "varchar",
+        "size": 128
+      },
+      "IS_DURABLE": {
+        "type": "varchar",
+        "size": 1
+      },
+      "REQUESTS_RECOVERY": {
+        "type": "varchar",
+        "size": 1
+      },
+      "JOB_DATA": {
+        "type": "longblob"
+      },
+      "is_nonconcurrent": {
+        "type": "tinyint",
+        "size": 1
+      },
+      "is_update_data": {
+        "type": "tinyint",
+        "size": 1
+      },
+      "sched_name": {
+        "type": "varchar",
+        "size": 120,
+        "key": "PRI",
+        "default": "ECM_SAVIYNT_scheduler"
+      }
+    },
+    "qrtz_simple_triggers": {
+      "TRIGGER_NAME": {
+        "type": "varchar",
+        "size": 80,
+        "key": "PRI"
+      },
+      "TRIGGER_GROUP": {
+        "type": "varchar",
+        "size": 80,
+        "key": "PRI"
+      },
+      "REPEAT_COUNT": {
+        "type": "bigint"
+      },
+      "REPEAT_INTERVAL": {
+        "type": "bigint"
+      },
+      "TIMES_TRIGGERED": {
+        "type": "bigint"
+      },
+      "sched_name": {
+        "type": "varchar",
+        "size": 120,
+        "key": "PRI",
+        "default": "ECM_SAVIYNT_scheduler"
+      }
+    },
+    "qrtz_triggers": {
+      "TRIGGER_NAME": {
+        "type": "varchar",
+        "size": 80,
+        "key": "PRI"
+      },
+      "TRIGGER_GROUP": {
+        "type": "varchar",
+        "size": 80,
+        "key": "PRI"
+      },
+      "JOB_NAME": {
+        "type": "varchar",
+        "size": 80,
+        "key": "MUL"
+      },
+      "JOB_GROUP": {
+        "type": "varchar",
+        "size": 80
+      },
+      "DESCRIPTION": {
+        "type": "varchar",
+        "size": 120
+      },
+      "NEXT_FIRE_TIME": {
+        "type": "bigint"
+      },
+      "PREV_FIRE_TIME": {
+        "type": "bigint"
+      },
+      "PRIORITY": {
+        "type": "int"
+      },
+      "TRIGGER_STATE": {
+        "type": "varchar",
+        "size": 16
+      },
+      "TRIGGER_TYPE": {
+        "type": "varchar",
+        "size": 8
+      },
+      "START_TIME": {
+        "type": "bigint"
+      },
+      "END_TIME": {
+        "type": "bigint"
+      },
+      "CALENDAR_NAME": {
+        "type": "varchar",
+        "size": 80
+      },
+      "MISFIRE_INSTR": {
+        "type": "smallint"
+      },
+      "JOB_DATA": {
+        "type": "longblob"
+      },
+      "sched_name": {
+        "type": "varchar",
+        "size": 120,
+        "key": "PRI"
+      }
+    },
+    "request_access_arch": {
+      "REQUEST_ACCESSKEY": {
+        "type": "bigint",
+        "key": "PRI",
+        "auto_increment": true
+      },
+      "ACCESSKEY": {
+        "type": "bigint"
+      },
+      "ACCESSTYPE": {
+        "type": "bigint"
+      },
+      "COMMENTS": {
+        "type": "longtext"
+      },
+      "CONFIDENCE": {
+        "type": "varchar",
+        "size": 255
+      },
+      "ENDDATE": {
+        "type": "datetime"
+      },
+      "PARENTREQUEST": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "RANK": {
+        "type": "bigint"
+      },
+      "REQUESTKEY": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "REQUESTTYPE": {
+        "type": "bigint"
+      },
+      "STARTDATE": {
+        "type": "datetime"
+      },
+      "STATUS": {
+        "type": "bigint"
+      },
+      "USERKEY": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "ORIG_REQUEST_ACCESSKEY": {
+        "type": "bigint",
+        "key": "UNI"
+      },
+      "ORIG_PARENTREQUEST": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "ORIG_REQUESTKEY": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "CONFIDENCE_SCORE": {
+        "type": "smallint",
+        "key": "MUL"
+      }
+    },
+    "request_access_attrs_arch": {
+      "REQUEST_ACCESS_ATTRSKEY": {
+        "type": "bigint",
+        "key": "PRI",
+        "auto_increment": true
+      },
+      "ACCOUNTS_COLUMN": {
+        "type": "varchar",
+        "size": 255
+      },
+      "ATTRIBUTE_NAME": {
+        "type": "varchar",
+        "size": 255
+      },
+      "ATTRIBUTE_VALUE": {
+        "type": "longtext"
+      },
+      "ATTRIBUTEGROUP": {
+        "type": "varchar",
+        "size": 255
+      },
+      "ATTRIBUTELABLE": {
+        "type": "varchar",
+        "size": 1024
+      },
+      "ORDERINDEX": {
+        "type": "bigint"
+      },
+      "REQUEST_ACCESS_KEY": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "ATTRIBUTE_OLDVALUE": {
+        "type": "longtext"
+      },
+      "DESCRIPTION": {
+        "type": "longtext"
+      },
+      "EXTERNAL_LINK_RETRY_COUNT": {
+        "type": "bigint"
+      },
+      "ORIG_REQUEST_ACCESS_ATTRSKEY": {
+        "type": "bigint",
+        "key": "UNI"
+      },
+      "ORIG_REQUEST_ACCESS_KEY": {
+        "type": "bigint",
+        "key": "MUL"
+      }
+    },
+    "requestmap": {
+      "REQUESTMAPID": {
+        "type": "bigint",
+        "key": "PRI",
+        "auto_increment": true
+      },
+      "AUTHTYPE": {
+        "type": "varchar",
+        "size": 255,
+        "key": "UNI"
+      },
+      "CONFIGATTRIBUTE": {
+        "type": "longtext"
+      },
+      "DESCRIPTION": {
+        "type": "varchar",
+        "size": 255
+      },
+      "HTTPMETHOD": {
+        "type": "varchar",
+        "size": 255
+      },
+      "LANDINGPAGE": {
+        "type": "bit",
+        "size": 1
+      },
+      "PARENTMENU": {
+        "type": "bigint"
+      },
+      "PARENTMENUORDER": {
+        "type": "bigint"
+      },
+      "URL": {
+        "type": "varchar",
+        "size": 255
+      },
+      "URL_TYPE": {
+        "type": "int"
+      },
+      "EXPOSEEXTERNALLY": {
+        "type": "bigint"
+      },
+      "MENU_IDS": {
+        "type": "mediumtext"
+      }
+    },
+    "requestmap_feature": {
+      "ID": {
+        "type": "bigint",
+        "key": "PRI",
+        "auto_increment": true
+      },
+      "AUTHTYPE": {
+        "type": "varchar",
+        "size": 255,
+        "key": "MUL"
+      },
+      "FEATURENAME": {
+        "type": "varchar",
+        "size": 255,
+        "key": "MUL"
+      }
+    },
+    "risk_history_details": {
+      "RISK_HISTORY_DETAILSID": {
+        "type": "bigint",
+        "key": "PRI",
+        "auto_increment": true
+      },
+      "Approvedby": {
+        "type": "varchar",
+        "size": 255
+      },
+      "Approvedon": {
+        "type": "datetime"
+      },
+      "Changedtype": {
+        "type": "varchar",
+        "size": 255
+      },
+      "Createdon": {
+        "type": "datetime"
+      },
+      "Newvalue": {
+        "type": "text"
+      },
+      "Oldvalue": {
+        "type": "text"
+      },
+      "Operation": {
+        "type": "varchar",
+        "size": 255
+      },
+      "Requestedby": {
+        "type": "varchar",
+        "size": 255
+      },
+      "Riskkey": {
+        "type": "bigint"
+      },
+      "Riskname": {
+        "type": "varchar",
+        "size": 255
+      },
+      "Ruleset": {
+        "type": "varchar",
+        "size": 255
+      },
+      "Status": {
+        "type": "varchar",
+        "size": 255
+      }
+    },
+    "role_entitlements_history": {
+      "ID": {
+        "type": "bigint",
+        "key": "PRI",
+        "auto_increment": true
+      },
+      "COMMENTS": {
+        "type": "varchar",
+        "size": 255
+      },
+      "ENTITLEMENT_VALUEKEY": {
+        "type": "bigint"
+      },
+      "ROLE_HISTORY_KEY": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "ROLEKEY": {
+        "type": "bigint"
+      },
+      "UPDATEDATE": {
+        "type": "datetime"
+      },
+      "UPDATEUSER": {
+        "type": "varchar",
+        "size": 255
+      },
+      "VERSIONKEY": {
+        "type": "bigint",
+        "key": "MUL"
+      }
+    },
+    "roles_history": {
+      "ROLES_HISTORYKEY": {
+        "type": "bigint",
+        "key": "PRI",
+        "auto_increment": true
+      },
+      "CONFIDENTIALITY": {
+        "type": "bigint"
+      },
+      "CUSTOMPROPERTY1": {
+        "type": "longtext"
+      },
+      "CUSTOMPROPERTY10": {
+        "type": "varchar",
+        "size": 255
+      },
+      "CUSTOMPROPERTY11": {
+        "type": "varchar",
+        "size": 255
+      },
+      "CUSTOMPROPERTY12": {
+        "type": "varchar",
+        "size": 255
+      },
+      "CUSTOMPROPERTY13": {
+        "type": "varchar",
+        "size": 255
+      },
+      "CUSTOMPROPERTY14": {
+        "type": "varchar",
+        "size": 255
+      },
+      "CUSTOMPROPERTY15": {
+        "type": "varchar",
+        "size": 255
+      },
+      "CUSTOMPROPERTY16": {
+        "type": "varchar",
+        "size": 255
+      },
+      "CUSTOMPROPERTY17": {
+        "type": "varchar",
+        "size": 255
+      },
+      "CUSTOMPROPERTY18": {
+        "type": "varchar",
+        "size": 255
+      },
+      "CUSTOMPROPERTY19": {
+        "type": "varchar",
+        "size": 255
+      },
+      "CUSTOMPROPERTY2": {
+        "type": "longtext"
+      },
+      "CUSTOMPROPERTY20": {
+        "type": "varchar",
+        "size": 255
+      },
+      "CUSTOMPROPERTY21": {
+        "type": "varchar",
+        "size": 255
+      },
+      "CUSTOMPROPERTY22": {
+        "type": "varchar",
+        "size": 255
+      },
+      "CUSTOMPROPERTY23": {
+        "type": "varchar",
+        "size": 255
+      },
+      "CUSTOMPROPERTY24": {
+        "type": "varchar",
+        "size": 255
+      },
+      "CUSTOMPROPERTY25": {
+        "type": "varchar",
+        "size": 255
+      },
+      "CUSTOMPROPERTY26": {
+        "type": "varchar",
+        "size": 255
+      },
+      "CUSTOMPROPERTY27": {
+        "type": "varchar",
+        "size": 255
+      },
+      "CUSTOMPROPERTY28": {
+        "type": "varchar",
+        "size": 255
+      },
+      "CUSTOMPROPERTY29": {
+        "type": "varchar",
+        "size": 255
+      },
+      "CUSTOMPROPERTY3": {
+        "type": "longtext"
+      },
+      "CUSTOMPROPERTY30": {
+        "type": "varchar",
+        "size": 255
+      },
+      "CUSTOMPROPERTY31": {
+        "type": "varchar",
+        "size": 255
+      },
+      "CUSTOMPROPERTY32": {
+        "type": "varchar",
+        "size": 255
+      },
+      "CUSTOMPROPERTY33": {
+        "type": "varchar",
+        "size": 255
+      },
+      "CUSTOMPROPERTY34": {
+        "type": "varchar",
+        "size": 255
+      },
+      "CUSTOMPROPERTY35": {
+        "type": "varchar",
+        "size": 255
+      },
+      "CUSTOMPROPERTY36": {
+        "type": "varchar",
+        "size": 255
+      },
+      "CUSTOMPROPERTY37": {
+        "type": "varchar",
+        "size": 255
+      },
+      "CUSTOMPROPERTY38": {
+        "type": "varchar",
+        "size": 255
+      },
+      "CUSTOMPROPERTY39": {
+        "type": "varchar",
+        "size": 255
+      },
+      "CUSTOMPROPERTY4": {
+        "type": "longtext"
+      },
+      "CUSTOMPROPERTY40": {
+        "type": "varchar",
+        "size": 255
+      },
+      "CUSTOMPROPERTY41": {
+        "type": "varchar",
+        "size": 255
+      },
+      "CUSTOMPROPERTY42": {
+        "type": "varchar",
+        "size": 255
+      },
+      "CUSTOMPROPERTY43": {
+        "type": "varchar",
+        "size": 255
+      },
+      "CUSTOMPROPERTY44": {
+        "type": "varchar",
+        "size": 255
+      },
+      "CUSTOMPROPERTY45": {
+        "type": "varchar",
+        "size": 255
+      },
+      "CUSTOMPROPERTY46": {
+        "type": "varchar",
+        "size": 255
+      },
+      "CUSTOMPROPERTY47": {
+        "type": "varchar",
+        "size": 255
+      },
+      "CUSTOMPROPERTY48": {
+        "type": "varchar",
+        "size": 255
+      },
+      "CUSTOMPROPERTY49": {
+        "type": "varchar",
+        "size": 255
+      },
+      "CUSTOMPROPERTY5": {
+        "type": "longtext"
+      },
+      "CUSTOMPROPERTY50": {
+        "type": "varchar",
+        "size": 255
+      },
+      "CUSTOMPROPERTY51": {
+        "type": "varchar",
+        "size": 255
+      },
+      "CUSTOMPROPERTY52": {
+        "type": "varchar",
+        "size": 255
+      },
+      "CUSTOMPROPERTY53": {
+        "type": "varchar",
+        "size": 255
+      },
+      "CUSTOMPROPERTY54": {
+        "type": "varchar",
+        "size": 255
+      },
+      "CUSTOMPROPERTY55": {
+        "type": "varchar",
+        "size": 255
+      },
+      "CUSTOMPROPERTY56": {
+        "type": "varchar",
+        "size": 255
+      },
+      "CUSTOMPROPERTY57": {
+        "type": "varchar",
+        "size": 255
+      },
+      "CUSTOMPROPERTY58": {
+        "type": "varchar",
+        "size": 255
+      },
+      "CUSTOMPROPERTY59": {
+        "type": "varchar",
+        "size": 255
+      },
+      "CUSTOMPROPERTY6": {
+        "type": "varchar",
+        "size": 255
+      },
+      "CUSTOMPROPERTY60": {
+        "type": "varchar",
+        "size": 255
+      },
+      "CUSTOMPROPERTY7": {
+        "type": "varchar",
+        "size": 255
+      },
+      "CUSTOMPROPERTY8": {
+        "type": "varchar",
+        "size": 255
+      },
+      "CUSTOMPROPERTY9": {
+        "type": "varchar",
+        "size": 255
+      },
+      "DEFAULTTIMEFRAMEHRS": {
+        "type": "bigint"
+      },
+      "DESCRIPTION": {
+        "type": "longtext"
+      },
+      "DISPLAYNAME": {
+        "type": "varchar",
+        "size": 255
+      },
+      "ENDPOINTKEY": {
+        "type": "bigint"
+      },
+      "ENTITLEMENT_VALUEKEY": {
+        "type": "bigint"
+      },
+      "FLAGEXPORTEDTOOIA": {
+        "type": "bit",
+        "size": 1
+      },
+      "GLOSSARY": {
+        "type": "longtext"
+      },
+      "LASTREVIEWEDBY": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "LASTREVIEWEDCAMPAIGNNAME": {
+        "type": "varchar",
+        "size": 255
+      },
+      "LASTREVIEWEDDATE": {
+        "type": "datetime"
+      },
+      "SAVLEVEL": {
+        "type": "bigint"
+      },
+      "MAXTIMEFRAMEHRS": {
+        "type": "bigint"
+      },
+      "MININGINSTANCE": {
+        "type": "varchar",
+        "size": 255
+      },
+      "OWNER": {
+        "type": "bigint"
+      },
+      "PARENTROLES": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "PRIVILEGED": {
+        "type": "bigint"
+      },
+      "REQUESTABLE": {
+        "type": "bit",
+        "size": 1
+      },
+      "RISK": {
+        "type": "bigint"
+      },
+      "ROLESTATE": {
+        "type": "varchar",
+        "size": 255
+      },
+      "ROLE_NAME": {
+        "type": "varchar",
+        "size": 255
+      },
+      "ROLEKEY": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "ROLETYPE": {
+        "type": "bigint"
+      },
+      "SHOWDYNAMICATTRS": {
+        "type": "bit",
+        "size": 1
+      },
+      "SOD": {
+        "type": "bit",
+        "size": 1
+      },
+      "SOX_CRITICAL": {
+        "type": "bigint"
+      },
+      "STATUS": {
+        "type": "bigint"
+      },
+      "SYS_CRITICAL": {
+        "type": "bigint"
+      },
+      "SYSTEMID": {
+        "type": "bigint"
+      },
+      "UPDATEDATE": {
+        "type": "datetime"
+      },
+      "UPDATEUSER": {
+        "type": "bigint"
+      },
+      "VERSIONKEY": {
+        "type": "bigint"
+      },
+      "VERSIONSTATUS": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "ACCESS_CONTROL_ENTITLEMENTS": {
+        "type": "varchar",
+        "size": 255
+      }
+    },
+    "roles_historychangelog": {
+      "ROLES_HISTORYCHANGELOGKEY": {
+        "type": "bigint",
+        "key": "PRI",
+        "auto_increment": true
+      },
+      "COMMENTS": {
+        "type": "mediumtext"
+      },
+      "CREATIONDATE": {
+        "type": "datetime"
+      },
+      "FIELDNAME": {
+        "type": "varchar",
+        "size": 255
+      },
+      "NEWVALUE": {
+        "type": "longtext"
+      },
+      "OLDVALUE": {
+        "type": "longtext"
+      },
+      "OPERATION": {
+        "type": "varchar",
+        "size": 255
+      },
+      "ROLEHISTORYKEY": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "ROLEKEY": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "UPDATEUSER": {
+        "type": "bigint",
+        "key": "MUL"
+      }
+    },
+    "ruasignal": {
+      "OBJECTKEY": {
+        "type": "bigint",
+        "key": "PRI"
+      },
+      "SIGNALTYPE": {
+        "type": "int",
+        "key": "PRI"
+      },
+      "SIGNALSCORE": {
+        "type": "float"
+      },
+      "JOBID": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "DATE": {
+        "type": "datetime",
+        "key": "MUL"
+      }
+    },
+    "sav_sslcert": {
+      "CERT_KEY": {
+        "type": "bigint",
+        "key": "PRI",
+        "auto_increment": true
+      },
+      "ALIAS": {
+        "type": "varchar",
+        "size": 255
+      },
+      "ISSUERNAME": {
+        "type": "varchar",
+        "size": 255
+      },
+      "STATUS": {
+        "type": "bigint"
+      },
+      "SUBJECTNAME": {
+        "type": "varchar",
+        "size": 255
+      },
+      "UPDATE_DATE": {
+        "type": "datetime"
+      },
+      "VALID_FROM": {
+        "type": "datetime"
+      },
+      "VALID_TO": {
+        "type": "datetime"
+      }
+    },
+    "savrole_feature": {
+      "ID": {
+        "type": "bigint",
+        "key": "PRI",
+        "auto_increment": true
+      },
+      "FEATUREID": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "ROLEKEY": {
+        "type": "bigint",
+        "key": "MUL"
+      }
+    },
+    "savrole_features_mapping": {
+      "ID": {
+        "type": "bigint",
+        "key": "PRI",
+        "auto_increment": true
+      },
+      "FEATURE_NAME_REGEX": {
+        "type": "varchar",
+        "size": 255
+      },
+      "SAV_ROLENAME": {
+        "type": "varchar",
+        "size": 255
+      }
+    },
+    "savrole_permission": {
+      "ACCESSKEY": {
+        "type": "bigint",
+        "key": "PRI"
+      },
+      "SAVROLEKEY": {
+        "type": "bigint",
+        "key": "PRI"
+      },
+      "ACCESSTYPE": {
+        "type": "varchar",
+        "size": 255,
+        "key": "PRI"
+      },
+      "UPDATEDATE": {
+        "type": "datetime"
+      },
+      "UPDATEUSER": {
+        "type": "varchar",
+        "size": 255
+      }
+    },
+    "savroles": {
+      "ROLEKEY": {
+        "type": "bigint",
+        "key": "PRI",
+        "auto_increment": true
+      },
+      "ROLENAME": {
+        "type": "varchar",
+        "size": 255,
+        "key": "UNI"
+      },
+      "CUSTOMPROPERTY1": {
+        "type": "longtext"
+      },
+      "CUSTOMPROPERTY10": {
+        "type": "longtext"
+      },
+      "CUSTOMPROPERTY11": {
+        "type": "longtext"
+      },
+      "CUSTOMPROPERTY12": {
+        "type": "longtext"
+      },
+      "CUSTOMPROPERTY13": {
+        "type": "longtext"
+      },
+      "CUSTOMPROPERTY14": {
+        "type": "longtext"
+      },
+      "CUSTOMPROPERTY15": {
+        "type": "longtext"
+      },
+      "CUSTOMPROPERTY16": {
+        "type": "longtext"
+      },
+      "CUSTOMPROPERTY17": {
+        "type": "longtext"
+      },
+      "CUSTOMPROPERTY18": {
+        "type": "longtext"
+      },
+      "CUSTOMPROPERTY19": {
+        "type": "longtext"
+      },
+      "CUSTOMPROPERTY2": {
+        "type": "longtext"
+      },
+      "CUSTOMPROPERTY20": {
+        "type": "longtext"
+      },
+      "CUSTOMPROPERTY3": {
+        "type": "longtext"
+      },
+      "CUSTOMPROPERTY4": {
+        "type": "longtext"
+      },
+      "CUSTOMPROPERTY5": {
+        "type": "longtext"
+      },
+      "CUSTOMPROPERTY6": {
+        "type": "longtext"
+      },
+      "CUSTOMPROPERTY7": {
+        "type": "longtext"
+      },
+      "CUSTOMPROPERTY8": {
+        "type": "longtext"
+      },
+      "CUSTOMPROPERTY9": {
+        "type": "longtext"
+      },
+      "HOMEPAGE": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "READONLY": {
+        "type": "bit",
+        "size": 1
+      },
+      "ISOOTB": {
+        "type": "bit",
+        "size": 1
+      },
+      "ROLEDESCRIPTION": {
+        "type": "varchar",
+        "size": 255
+      },
+      "STATUSKEY": {
+        "type": "bigint"
+      },
+      "UPDATEDATE": {
+        "type": "datetime"
+      },
+      "UPDATEUSER": {
+        "type": "bigint"
+      }
+    },
+    "target_log_review_status": {
+      "Id": {
+        "type": "bigint",
+        "key": "PRI",
+        "auto_increment": true
+      },
+      "request_access_key": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "cloud_archive_path": {
+        "type": "varchar",
+        "size": 500
+      },
+      "review_comment": {
+        "type": "varchar",
+        "size": 1024
+      },
+      "review_completed_at": {
+        "type": "datetime"
+      },
+      "review_completed_by": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "status": {
+        "type": "tinyint"
+      },
+      "created_at": {
+        "type": "datetime",
+        "default": "current_timestamp",
+        "extra": "default generated"
+      },
+      "updated_at": {
+        "type": "datetime",
+        "default": "current_timestamp",
+        "extra": "default generated on update current_timestamp"
+      },
+      "risk_score": {
+        "type": "tinyint"
+      }
+    },
+    "tasks": {
+      "TASKID": {
+        "type": "bigint",
+        "key": "PRI",
+        "auto_increment": true
+      },
+      "ASSIGNEDBY": {
+        "type": "bigint"
+      },
+      "ASSIGNEDON": {
+        "type": "datetime"
+      },
+      "ASSIGNEE": {
+        "type": "bigint"
+      },
+      "ATTRIBUTES_UPDATED": {
+        "type": "longtext"
+      },
+      "COMMENTS": {
+        "type": "longtext"
+      },
+      "DUEDATE": {
+        "type": "datetime"
+      },
+      "FIELDKEY": {
+        "type": "bigint"
+      },
+      "MINVALUE": {
+        "type": "varchar",
+        "size": 255
+      },
+      "MXVALUE": {
+        "type": "varchar",
+        "size": 255
+      },
+      "PRIMARYOBJECTKEY": {
+        "type": "bigint"
+      },
+      "PRIMARYOBJECTTYPE": {
+        "type": "bigint"
+      },
+      "REQUEST_KEY": {
+        "type": "bigint"
+      },
+      "SECONDARYOBJECTKEY": {
+        "type": "bigint"
+      },
+      "SECONDARYOBJECTTYPE": {
+        "type": "bigint"
+      },
+      "STATUS": {
+        "type": "bigint"
+      },
+      "TASK_TYPE": {
+        "type": "bigint"
+      }
+    },
+    "usergroups_history": {
+      "USERGROUPHISTORYKEY": {
+        "type": "bigint",
+        "key": "PRI",
+        "auto_increment": true
+      },
+      "Approvedby": {
+        "type": "varchar",
+        "size": 255
+      },
+      "Approvedon": {
+        "type": "datetime"
+      },
+      "changedField": {
+        "type": "varchar",
+        "size": 255
+      },
+      "createdon": {
+        "type": "datetime"
+      },
+      "newvalue": {
+        "type": "longtext"
+      },
+      "oldvalue": {
+        "type": "longtext"
+      },
+      "operation": {
+        "type": "varchar",
+        "size": 255
+      },
+      "requestedby": {
+        "type": "varchar",
+        "size": 255
+      },
+      "status": {
+        "type": "varchar",
+        "size": 255
+      },
+      "user_groupname": {
+        "type": "varchar",
+        "size": 255
+      },
+      "usergroupkey": {
+        "type": "bigint"
+      }
+    },
+    "userlogin_access": {
+      "USERLOGIN_ACCESSKEY": {
+        "type": "bigint",
+        "key": "PRI",
+        "auto_increment": true
+      },
+      "ACCESSTIME": {
+        "type": "datetime"
+      },
+      "ACCESS_URL": {
+        "type": "mediumtext"
+      },
+      "ACTIONTYPE": {
+        "type": "varchar",
+        "size": 255
+      },
+      "OBJECT_ATTRIBUTE_NAME": {
+        "type": "varchar",
+        "size": 255
+      },
+      "DETAIL": {
+        "type": "longtext"
+      },
+      "EVENT_ID": {
+        "type": "varchar",
+        "size": 255
+      },
+      "IPADDRESS": {
+        "type": "varchar",
+        "size": 255
+      },
+      "LOGINKEY": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "NEW_VALUE": {
+        "type": "mediumtext"
+      },
+      "OBJECTKEY": {
+        "type": "varchar",
+        "size": 255
+      },
+      "OLD_VALUE": {
+        "type": "mediumtext"
+      },
+      "QUERY_PARAM": {
+        "type": "longtext"
+      },
+      "REMOTEAHOST": {
+        "type": "varchar",
+        "size": 255
+      },
+      "TYPEOFACCESS": {
+        "type": "varchar",
+        "size": 255
+      }
+    },
+    "userrulerundata_archive": {
+      "USERRULERUNDATA_ARCHIVEKEY": {
+        "type": "bigint",
+        "key": "PRI",
+        "auto_increment": true
+      },
+      "BIRTHRIGHT": {
+        "type": "bit",
+        "size": 1
+      },
+      "CHANGEMAP": {
+        "type": "longtext"
+      },
+      "COMMENTS": {
+        "type": "longtext"
+      },
+      "DETECTIVE": {
+        "type": "bit",
+        "size": 1
+      },
+      "EVENTSOURCE": {
+        "type": "bigint"
+      },
+      "JOBGROUP": {
+        "type": "bigint"
+      },
+      "JOBID": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "NEWDATA": {
+        "type": "longtext"
+      },
+      "OLDDATA": {
+        "type": "longtext"
+      },
+      "PARENTJOBID": {
+        "type": "bigint"
+      },
+      "PROCESSED": {
+        "type": "bit",
+        "size": 1
+      },
+      "RULEACTIONFAILED": {
+        "type": "longtext"
+      },
+      "RULEACTIONSUCCESSFUL": {
+        "type": "longtext"
+      },
+      "RULEACTIONTOBEFIRED": {
+        "type": "longtext"
+      },
+      "RULETYPE": {
+        "type": "bigint"
+      },
+      "TRAIL": {
+        "type": "varchar",
+        "size": 255
+      },
+      "UPDATEDATE": {
+        "type": "datetime"
+      },
+      "USERHISTORYKEY": {
+        "type": "bigint"
+      },
+      "USERKEY": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "USERRULERUNDATAKEY": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "WSBATCHIDENTIFIER": {
+        "type": "varchar",
+        "size": 255
+      }
+    },
+    "usershistory": {
+      "USERSHISTORYKEY": {
+        "type": "bigint",
+        "key": "PRI",
+        "auto_increment": true
+      },
+      "CHANGELOG": {
+        "type": "longblob"
+      },
+      "REFIREACTIONTRAIL": {
+        "type": "longtext"
+      },
+      "RULEACTIONFAILED": {
+        "type": "longtext"
+      },
+      "RULEACTIONSUCCESSFUL": {
+        "type": "longtext"
+      },
+      "RULEACTIONTOBEFIRED": {
+        "type": "longtext"
+      },
+      "RULERUNS": {
+        "type": "mediumtext"
+      },
+      "UPDATEDATE": {
+        "type": "datetime",
+        "key": "MUL"
+      },
+      "UPDATEDBY": {
+        "type": "varchar",
+        "size": 255
+      },
+      "USERKEY": {
+        "type": "bigint",
+        "key": "MUL"
+      }
+    },
+    "workflowhistory": {
+      "WORKFLOWKEY": {
+        "type": "bigint",
+        "key": "PRI",
+        "auto_increment": true
+      },
+      "COMMENTS": {
+        "type": "longtext"
+      },
+      "CREATEDATE": {
+        "type": "datetime"
+      },
+      "CREATEDBY": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "DESCRIPTION": {
+        "type": "longtext"
+      },
+      "FROMWORKFLOW": {
+        "type": "bigint"
+      },
+      "JSONDATA": {
+        "type": "longtext"
+      },
+      "MD5XMLDATA": {
+        "type": "varchar",
+        "size": 255
+      },
+      "OWNER": {
+        "type": "bigint"
+      },
+      "OWNERTYPE": {
+        "type": "bigint"
+      },
+      "SOURCE": {
+        "type": "varchar",
+        "size": 255
+      },
+      "SOURCEID": {
+        "type": "varchar",
+        "size": 255
+      },
+      "STATUS": {
+        "type": "bigint"
+      },
+      "UPDATEDATE": {
+        "type": "datetime"
+      },
+      "UPDATEDBY": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "WFTYPE": {
+        "type": "varchar",
+        "size": 255
+      },
+      "WFLOADED": {
+        "type": "bit",
+        "size": 1
+      },
+      "WFNAME": {
+        "type": "varchar",
+        "size": 255
+      },
+      "WFVERSION": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "XMLDATA": {
+        "type": "longtext"
+      }
+    },
+    "workflowupdatehistory": {
+      "WORKFLOWHISTORYKEY": {
+        "type": "bigint",
+        "key": "PRI",
+        "auto_increment": true
+      },
+      "CHANGELOG": {
+        "type": "longtext"
+      },
+      "UPDATEDATE": {
+        "type": "datetime"
+      },
+      "UPDATEDBY": {
+        "type": "bigint",
+        "key": "MUL"
+      },
+      "WORKFLOWKEY": {
+        "type": "bigint",
+        "key": "MUL"
       }
     }
   }

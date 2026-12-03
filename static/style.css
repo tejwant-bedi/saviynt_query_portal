@@ -5016,3 +5016,234 @@ pre {
         flex-direction: column;
     }
 }
+
+/* =========================================================
+   COLUMN ATTRIBUTES
+   AUTO INCREMENT / DEFAULT / EXTRA
+========================================================= */
+
+/* Give the new Attributes column enough room. */
+.schema-column-table {
+    min-width: 900px;
+}
+
+.schema-detail-inline .schema-column-table {
+    min-width: 850px;
+}
+
+/* Attributes table cell */
+.column-attributes-cell {
+    min-width: 245px;
+    max-width: 420px;
+    white-space: normal !important;
+    vertical-align: middle;
+}
+
+/* Keep multiple attribute badges neatly arranged. */
+.column-attributes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    min-width: 200px;
+}
+
+/* Common badge styling */
+.column-attribute-badge {
+    display: inline-flex;
+    align-items: center;
+
+    max-width: 100%;
+
+    padding: 5px 8px;
+
+    border: 1px solid transparent;
+    border-radius: 7px;
+
+    font-family:
+        "SFMono-Regular",
+        Consolas,
+        "Liberation Mono",
+        monospace;
+
+    font-size: 0.65rem;
+    font-weight: 700;
+    line-height: 1.4;
+
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+/* AUTO INCREMENT */
+.column-attribute-auto {
+    color: #86efac;
+
+    background: rgba(34, 197, 94, 0.10);
+
+    border-color: rgba(34, 197, 94, 0.22);
+}
+
+/* DEFAULT VALUE */
+.column-attribute-default {
+    color: #93c5fd;
+
+    background: rgba(59, 130, 246, 0.10);
+
+    border-color: rgba(59, 130, 246, 0.22);
+}
+
+/* EXTRA METADATA */
+.column-attribute-extra {
+    color: #c4b5fd;
+
+    background: rgba(139, 92, 246, 0.10);
+
+    border-color: rgba(139, 92, 246, 0.23);
+}
+
+
+/* =========================================================
+   RELATIONSHIP VERIFICATION
+========================================================= */
+
+.relationship-card-top {
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Common verification badge */
+.relationship-verification {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 5px 9px;
+
+    border: 1px solid transparent;
+    border-radius: 7px;
+
+    font-size: 0.62rem;
+    font-weight: 750;
+
+    letter-spacing: 0.35px;
+    text-transform: uppercase;
+
+    white-space: nowrap;
+}
+
+/* Query verified */
+.verification-query-verified {
+    color: #86efac;
+
+    background: rgba(34, 197, 94, 0.10);
+
+    border-color: rgba(34, 197, 94, 0.22);
+}
+
+/* Explicitly supported by schema */
+.verification-schema-explicit {
+    color: #67e8f9;
+
+    background: rgba(34, 211, 238, 0.09);
+
+    border-color: rgba(34, 211, 238, 0.22);
+}
+
+/* Supported by documentation */
+.verification-documented {
+    color: #93c5fd;
+
+    background: rgba(59, 130, 246, 0.10);
+
+    border-color: rgba(59, 130, 246, 0.22);
+}
+
+/* Inferred logical relationship */
+.verification-schema-inferred {
+    color: #fde68a;
+
+    background: rgba(234, 179, 8, 0.10);
+
+    border-color: rgba(234, 179, 8, 0.22);
+}
+
+
+/* =========================================================
+   RELATIONSHIP EVIDENCE
+========================================================= */
+
+.relationship-evidence {
+    margin-top: 13px;
+
+    padding: 10px 12px;
+
+    border: 1px solid rgba(56, 189, 248, 0.09);
+    border-radius: 9px;
+
+    background: rgba(56, 189, 248, 0.035);
+}
+
+.relationship-evidence summary {
+    color: #7dd3fc;
+
+    font-size: 0.72rem;
+    font-weight: 650;
+
+    cursor: pointer;
+
+    transition: color 0.2s ease;
+}
+
+.relationship-evidence summary:hover {
+    color: #bae6fd;
+}
+
+.relationship-evidence p {
+    margin: 9px 0 0;
+
+    color: #94a3b8;
+
+    font-size: 0.74rem;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   RELATIONSHIP DIRECTION
+========================================================= */
+
+/* Incoming relationships point back towards the current table. */
+.relationship-connector.incoming {
+    transform: rotate(180deg);
+}
+
+
+/* =========================================================
+   RESPONSIVE ADJUSTMENTS
+========================================================= */
+
+@media (max-width: 650px) {
+
+    .schema-column-table {
+        min-width: 900px;
+    }
+
+    .schema-detail-inline .schema-column-table {
+        min-width: 850px;
+    }
+
+    .column-attributes-cell {
+        min-width: 230px;
+    }
+
+    .column-attributes {
+        min-width: 190px;
+    }
+
+    .relationship-verification {
+        font-size: 0.58rem;
+    }
+
+}
